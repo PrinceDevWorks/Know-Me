@@ -1,44 +1,122 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Scroll Progress Bar & Active Nav Highlight
+  // 1. SPA View Router (Overview + Focused Section Views)
+  const VIEWS = ['home', 'experience', 'projects', 'skills', 'education', 'contact'];
+  const viewPanels = document.querySelectorAll('.view-panel[data-view]');
+  const navLinks = document.querySelectorAll('[data-nav-view]');
+  const navList = document.getElementById('nav-links');
+  const menuToggle = document.getElementById('menu-toggle');
   const scrollProgress = document.getElementById('scroll-progress');
-  const sections = document.querySelectorAll('main section[id]');
-  const navAnchors = document.querySelectorAll('#nav-links a');
 
-  function onScroll() {
-    if (scrollProgress) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
-      scrollProgress.style.width = `${pct}%`;
-    }
+  function activateView(viewName, pushHash = true) {
+    const target = VIEWS.includes(viewName) ? viewName : 'home';
 
-    let current = '';
-    sections.forEach((sec) => {
-      if (window.scrollY >= sec.offsetTop - 130) {
-        current = sec.id;
+    viewPanels.forEach((panel) => {
+      panel.classList.toggle('active-view', panel.dataset.view === target);
+    });
+
+    navLinks.forEach((link) => {
+      if (link.closest('#nav-links')) {
+        link.classList.toggle('active', link.dataset.navView === target);
       }
     });
-    navAnchors.forEach((a) => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+
+    if (navList && menuToggle) {
+      navList.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (pushHash) {
+      const nextHash = target === 'home' ? '#top' : `#${target}`;
+      if (window.location.hash !== nextHash) {
+        history.pushState(null, '', nextHash);
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    updateScrollProgress();
+  }
+
+  navLinks.forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const view = el.dataset.navView;
+      if (view) {
+        e.preventDefault();
+        activateView(view, true);
+      }
+    });
+  });
+
+  function syncFromHash() {
+    const raw = window.location.hash.replace('#', '').toLowerCase();
+    const mapped = raw === 'credentials' ? 'education' : raw === 'top' || !raw ? 'home' : raw;
+    activateView(VIEWS.includes(mapped) ? mapped : 'home', false);
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
+
+  if (menuToggle && navList) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navList.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
-  // 2. Interactive Particle / Packet-Mesh Background
+  // 2. Scroll Progress Bar
+  function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+    scrollProgress.style.width = `${pct}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // 3. Expandable / Collapsible Cards (Experience, Education, Projects, Certifications)
+  function toggleExpandable(card, forceState = null) {
+    const trigger = card.querySelector('.expand-trigger');
+    const cueText = card.querySelector('.cue-label');
+    const isOpen = forceState !== null ? forceState : !card.classList.contains('is-open');
+    card.classList.toggle('is-open', isOpen);
+    if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+    if (cueText) {
+      cueText.textContent = isOpen
+        ? cueText.dataset.openLabel || 'Click to collapse'
+        : cueText.dataset.closedLabel || 'Click to expand specifics';
+    }
+  }
+
+  document.querySelectorAll('.expand-card').forEach((card) => {
+    const trigger = card.querySelector('.expand-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', () => toggleExpandable(card));
+    }
+  });
+
+  document.querySelectorAll('[data-expand-group]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.expandGroup;
+      const mode = btn.dataset.expandMode === 'open';
+      document.querySelectorAll(`.expand-card[data-group="${group}"]`).forEach((card) => {
+        toggleExpandable(card, mode);
+      });
+    });
+  });
+
+  // 4. Interactive Particle / Packet-Mesh Background
   const canvas = document.getElementById('network-bg');
   if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: -9999, y: -9999 };
-    const nodeCount = Math.min(54, Math.max(24, Math.floor((width * height) / 26000)));
+    const nodeCount = Math.min(50, Math.max(22, Math.floor((width * height) / 28000)));
     const nodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
       r: Math.random() * 1.6 + 1.1,
     }));
 
@@ -63,7 +141,7 @@
     let rafId = null;
     function drawNetwork() {
       ctx.clearRect(0, 0, width, height);
-      const maxDist = 145;
+      const maxDist = 140;
 
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
@@ -76,20 +154,20 @@
         const dyM = mouse.y - a.y;
         const distM = Math.hypot(dxM, dyM);
         if (distM < 160 && distM > 1) {
-          a.x += (dxM / distM) * 0.28;
-          a.y += (dyM / distM) * 0.28;
+          a.x += (dxM / distM) * 0.25;
+          a.y += (dyM / distM) * 0.25;
         }
 
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = distM < 160 ? 'rgba(56, 189, 248, 0.85)' : 'rgba(148, 163, 184, 0.45)';
+        ctx.fillStyle = distM < 160 ? 'rgba(56, 189, 248, 0.85)' : 'rgba(148, 163, 184, 0.42)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j += 1) {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * 0.22;
+            const alpha = (1 - d / maxDist) * 0.2;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -117,7 +195,7 @@
     rafId = requestAnimationFrame(drawNetwork);
   }
 
-  // 3. Cursor Spotlight Glow on Glass Cards
+  // 5. Cursor Spotlight Glow on Glass Cards
   document.querySelectorAll('.glass-card').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -126,7 +204,7 @@
     });
   });
 
-  // 4. Typewriter Specialty Role Subtitle
+  // 6. Typewriter Specialty Role Subtitle
   const typedEl = document.getElementById('typed-role');
   if (typedEl) {
     const phrases = [
@@ -169,25 +247,7 @@
     }
   }
 
-  // 5. Mobile Nav Toggle
-  const menuToggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // 6. Interactive Terminal
+  // 7. Interactive Terminal
   const terminalOutput = document.getElementById('terminal-output');
   const terminalInput = document.getElementById('terminal-input');
   const chipButtons = document.querySelectorAll('.chip-btn');
@@ -201,10 +261,9 @@
       '  telecom     - 4G Diameter & K8s/Docker stack',
       '  projects    - Pocket NAS, NIDS, NextWatch, ViTA',
       '  skills      - Core languages, cloud & observability tools',
-      '  education   - University & academic background',
+      '  education   - University, school & certifications',
       '  awards      - Publications, hackathons & leadership',
       '  ping        - Check R&D system status',
-      '  contact     - Email, LinkedIn & GitHub',
       '  clear       - Clear terminal screen',
     ],
     whoami: [
@@ -215,8 +274,7 @@
     ],
     experience: [
       '[Sep 2025 – Present] Software Engineer – R&D (Full-time)',
-      '  • GenAI skills, agentic workflows & prompts for TextOCR, Barcode,',
-      '    PPOD & Product Recognition (Enterprise Vision AI Client)',
+      '  • GenAI skills & prompts for TextOCR, Barcode, PPOD & Product Rec.',
       '  • Robot Framework + Python E2E automation across multiple devices',
       '  • Inference/loading telemetry via ELK Stack + Kibana dashboards',
       '  • On-demand large dataset orchestration using In-House NAS',
@@ -248,22 +306,23 @@
       '4. ViTA — Real-time ASL-to-speech (TensorFlow, MediaPipe, OpenCV)',
     ],
     skills: [
-      'Languages  : Python, C++, TypeScript, Java, SQL (MySQL)',
+      'Languages  : Python, C++, TypeScript, Java, SQL (MySQL), Rust',
       'Frameworks : Robot Framework, FastAPI, React, Vite, TensorFlow',
       'AI/Vision  : GenAI Skills, Agentic Workflows, Prompt Eng, OpenCV',
       'Infra/Net  : Docker, Kubernetes (K8s), Linux, CI/CD, NAS, Wireshark',
       'Monitor/Sec: ELK Stack (Elasticsearch, Logstash, Kibana), Snort, AES-GCM',
+    ],
+    education: [
+      'Presidency University, Bengaluru (Dec 2021 – Jun 2025)',
+      '  B.E. in Cyber Security | CGPA: 7.39 / 10',
+      'Whitefield Global Pre-University, Bengaluru (Jun 2019 – Jun 2021)',
+      '  Senior Secondary | Percentage: 81.17%',
     ],
     awards: [
       '★ Best Paper Award — NSRTMSSF 2023 ("ViTA – Computer Vision")',
       '★ 2nd Place — Smart India Hackathon 2023 (Internal Level)',
       '★ Top 10 / 500 Teams — Innovative Projects Lead (Raspberry Pi/Python)',
       '★ Vice President, Build Club | Communication Head, IRDC',
-    ],
-    education: [
-      'Presidency University, Bengaluru (Dec 2021 – Jun 2025)',
-      'Degree : B.E. in Cyber Security',
-      'CGPA   : 7.39 / 10',
     ],
     ping: [
       'PING rnd-portfolio.local (127.0.0.1): 56 data bytes',
@@ -352,7 +411,7 @@
     });
   }
 
-  // 7. Experience Pipeline Switcher with Live Step Animation
+  // 8. Experience Pipeline Switcher with Live Step Animation
   const pipelineTabs = document.querySelectorAll('[data-pipeline]');
   const pipelineContainer = document.getElementById('pipeline-steps');
   let activePipelineKey = 'vision';
@@ -455,7 +514,7 @@
     }
   }
 
-  // 8. Project Category Filter
+  // 9. Project Category Filter
   const filterBtns = document.querySelectorAll('[data-filter]');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -473,7 +532,7 @@
     });
   });
 
-  // 9. ViTA Video Modal
+  // 10. ViTA Video Modal
   const videoModal = document.getElementById('video-modal');
   const openVideoBtns = document.querySelectorAll('[data-open-vita]');
   const closeVideoBtn = document.getElementById('close-vita-video');
@@ -503,7 +562,7 @@
     if (e.key === 'Escape' && videoModal?.classList.contains('open')) closeModal();
   });
 
-  // 10. Copy Email with Feedback
+  // 11. Copy Email with Feedback
   const copyBtn = document.getElementById('copy-email-btn');
   const copyValueEl = document.getElementById('copy-email-value');
   if (copyBtn && copyValueEl) {
@@ -520,19 +579,4 @@
       }
     });
   }
-
-  // 11. Scroll Reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-  reveals.forEach((el) => observer.observe(el));
 })();

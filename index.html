@@ -20,174 +20,291 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" data-nav-view="home">
         <span class="brand-badge">&gt;_</span>
         <span>Prince Gupta</span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul id="nav-links" class="nav-links">
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#credentials">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#top" class="active" data-nav-view="home">Overview</a></li>
+          <li><a href="#experience" data-nav-view="experience">Experience</a></li>
+          <li><a href="#projects" data-nav-view="projects">Projects</a></li>
+          <li><a href="#skills" data-nav-view="skills">Skills</a></li>
+          <li><a href="#education" data-nav-view="education">Education</a></li>
+          <li><a href="#contact" data-nav-view="contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a href="#contact" class="nav-cta">Let's Connect</a>
+      <a href="#contact" class="nav-cta" data-nav-view="contact">Let's Connect</a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero + Interactive Terminal -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Software Engineer – R&amp;D @ Telaverge Communications</span>
+    <!-- VIEW 1: LANDING / OVERVIEW -->
+    <section class="view-panel active-view" data-view="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Software Engineer – R&amp;D @ Telaverge Communications</span>
+            </div>
+
+            <div class="hero-profile">
+              <div class="avatar-ring">
+                <img src="images/Dp square.jpg" alt="Prince Gupta" />
+              </div>
+              <div>
+                <h1 class="hero-title"><span class="gradient-text">Prince Gupta</span></h1>
+                <p class="hero-role">
+                  <span id="typed-role">4G Telecom Core &amp; Cloud-Native Testbeds</span><span class="typing-cursor" aria-hidden="true"></span>
+                </p>
+              </div>
+            </div>
+
+            <p class="hero-desc">
+              R&amp;D Engineer based in Bengaluru with 2+ years of experience building 4G/LTE Diameter test infrastructure,
+              enterprise Vision AI &amp; GenAI workflows, Robot Framework automation, and ELK Stack telemetry pipelines.
+              Use the terminal or pick any section below to explore what interests you.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#experience" class="btn btn-primary" data-nav-view="experience">Explore Experience &rarr;</a>
+              <a href="https://github.com/PrinceDevWorks" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub (@PrinceDevWorks)</a>
+              <a href="https://www.linkedin.com/in/prince-gupta-6aa623254" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-card">
+                <div class="metric-value">2+ yrs</div>
+                <div class="metric-label">R&amp;D Experience</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-value">4G + AI</div>
+                <div class="metric-label">Telecom &amp; Vision AI</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-value">Best Paper</div>
+                <div class="metric-label">NSRTMSSF 2023</div>
+              </div>
+            </div>
           </div>
 
-          <div class="hero-profile">
-            <div class="avatar-ring">
-              <img src="images/Dp square.jpg" alt="Prince Gupta" />
+          <!-- Interactive Console -->
+          <div class="terminal-window" aria-label="Interactive Developer Console">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="terminal-title">prince@rnd-console:~</div>
+              <div class="terminal-title">bash</div>
             </div>
-            <div>
-              <h1 class="hero-title"><span class="gradient-text">Prince Gupta</span></h1>
-              <p class="hero-role">
-                <span id="typed-role">4G Telecom Core &amp; Cloud-Native Testbeds</span><span class="typing-cursor" aria-hidden="true"></span>
-              </p>
-            </div>
-          </div>
 
-          <p class="hero-desc">
-            R&amp;D Engineer in Bengaluru with 2+ years of hands-on experience spanning cloud-native 4G/LTE Diameter
-            testbeds and enterprise Vision AI &amp; GenAI engineering&mdash;from building Robot Framework automation and
-            ELK Stack telemetry pipelines to architecting encrypted NAS and packet-inspection systems.
-          </p>
+            <div id="terminal-output" class="terminal-body" aria-live="polite"></div>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="https://github.com/PrinceDevWorks" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub (@PrinceDevWorks)</a>
-            <a href="https://www.linkedin.com/in/prince-gupta-6aa623254" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
-          </div>
+            <div class="terminal-chips">
+              <button class="chip-btn" type="button" data-cmd="help">help</button>
+              <button class="chip-btn" type="button" data-cmd="experience">experience</button>
+              <button class="chip-btn" type="button" data-cmd="vision-ai">vision-ai</button>
+              <button class="chip-btn" type="button" data-cmd="telecom">telecom</button>
+              <button class="chip-btn" type="button" data-cmd="projects">projects</button>
+              <button class="chip-btn" type="button" data-cmd="education">education</button>
+              <button class="chip-btn" type="button" data-cmd="ping">ping</button>
+              <button class="chip-btn" type="button" data-cmd="clear">clear</button>
+            </div>
 
-          <div class="hero-metrics">
-            <div class="metric-card">
-              <div class="metric-value">2+ yrs</div>
-              <div class="metric-label">R&amp;D Experience</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-value">4G + AI</div>
-              <div class="metric-label">Telecom &amp; Vision AI</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-value">Best Paper</div>
-              <div class="metric-label">NSRTMSSF 2023</div>
+            <div class="terminal-input-row">
+              <span class="term-prompt">prince@rnd:~$</span>
+              <input
+                id="terminal-input"
+                class="terminal-input"
+                type="text"
+                placeholder="Type a command (e.g. vision-ai, projects)..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Terminal command input"
+              />
             </div>
           </div>
         </div>
 
-        <!-- Interactive Console -->
-        <div class="terminal-window" aria-label="Interactive Developer Console">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-amber"></span>
-              <span class="dot dot-green"></span>
+        <!-- Portal Cards: Pick What You Want to Explore -->
+        <div class="portal-section-title">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 0.15rem;">Quick Navigator</div>
+            <h2 style="margin: 0; font-size: 1.35rem;">Where would you like to go?</h2>
+          </div>
+          <span class="term-muted" style="font-size: 0.84rem;">Click any card to open its dedicated view</span>
+        </div>
+
+        <div class="portal-grid">
+          <button type="button" class="glass-card portal-card" data-nav-view="experience">
+            <div>
+              <div class="portal-icon">&#128188;</div>
+              <h3>Work Experience</h3>
+              <p>LinkedIn-style timeline at Telaverge Communications across 4G Diameter &amp; Vision AI.</p>
             </div>
-            <div class="terminal-title">prince@rnd-console:~</div>
-            <div class="terminal-title">bash</div>
-          </div>
+            <span class="portal-link">Open Timeline &rarr;</span>
+          </button>
 
-          <div id="terminal-output" class="terminal-body" aria-live="polite"></div>
+          <button type="button" class="glass-card portal-card" data-nav-view="projects">
+            <div>
+              <div class="portal-icon">&#128736;&#65039;</div>
+              <h3>Engineering Projects</h3>
+              <p>Pocket NAS, High-Performance NIDS, NextWatch, and ViTA ASL Translator.</p>
+            </div>
+            <span class="portal-link">Inspect Builds &rarr;</span>
+          </button>
 
-          <div class="terminal-chips">
-            <button class="chip-btn" type="button" data-cmd="help">help</button>
-            <button class="chip-btn" type="button" data-cmd="experience">experience</button>
-            <button class="chip-btn" type="button" data-cmd="vision-ai">vision-ai</button>
-            <button class="chip-btn" type="button" data-cmd="telecom">telecom</button>
-            <button class="chip-btn" type="button" data-cmd="projects">projects</button>
-            <button class="chip-btn" type="button" data-cmd="skills">skills</button>
-            <button class="chip-btn" type="button" data-cmd="awards">awards</button>
-            <button class="chip-btn" type="button" data-cmd="ping">ping</button>
-            <button class="chip-btn" type="button" data-cmd="clear">clear</button>
-          </div>
+          <button type="button" class="glass-card portal-card" data-nav-view="skills">
+            <div>
+              <div class="portal-icon">&#9889;</div>
+              <h3>Technical Arsenal</h3>
+              <p>Python, C++20, Robot Framework, Docker, K8s, ELK Stack, Wireshark &amp; GenAI.</p>
+            </div>
+            <span class="portal-link">View Stack &rarr;</span>
+          </button>
 
-          <div class="terminal-input-row">
-            <span class="term-prompt">prince@rnd:~$</span>
-            <input
-              id="terminal-input"
-              class="terminal-input"
-              type="text"
-              placeholder="Type a command (e.g. vision-ai, ping)..."
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Terminal command input"
-            />
-          </div>
+          <button type="button" class="glass-card portal-card" data-nav-view="education">
+            <div>
+              <div class="portal-icon">&#127891;</div>
+              <h3>Education &amp; More</h3>
+              <p>Presidency University, Whitefield Global Pre-University, awards &amp; certifications.</p>
+            </div>
+            <span class="portal-link">Explore History &rarr;</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Work Experience + Interactive Pipeline -->
-    <section id="experience" class="reveal">
+    <!-- VIEW 2: WORK EXPERIENCE TIMELINE -->
+    <section class="view-panel" data-view="experience">
       <div class="container">
+        <div class="view-topbar">
+          <button type="button" class="view-nav-btn" data-nav-view="home">&larr; Back to Overview</button>
+          <button type="button" class="view-nav-btn" data-nav-view="projects">Next: Projects &rarr;</button>
+        </div>
+
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">01 / Experience</div>
+            <div class="section-eyebrow">01 / Experience Timeline</div>
             <h2 class="section-title">Engineering Journey</h2>
           </div>
           <p class="section-subtitle">
-            From 4G LTE core protocol engineering and containerized testbeds to enterprise Vision AI &amp; GenAI workflows.
+            Structured career progression from 4G/LTE telecom core R&amp;D to enterprise Vision AI &amp; GenAI engineering.
           </p>
         </div>
 
-        <div class="exp-layout">
-          <div class="timeline">
-            <article class="glass-card">
-              <div class="exp-card-header">
-                <div class="exp-company-block">
-                  <div class="company-logo-pill">
-                    <img src="images/telaverge-logo.png" alt="Telaverge Communications" class="company-logo" height="26" />
-                  </div>
-                  <div>
-                    <div class="exp-company">Telaverge Communications &bull; Bengaluru, India (Hybrid)</div>
-                    <h3 class="exp-role">Software Engineer – R&amp;D (Full-time)</h3>
-                  </div>
-                </div>
-                <span class="exp-date">Sep 2025 – Present</span>
-              </div>
-              <ul class="exp-bullets">
-                <li><strong>GenAI &amp; Vision AI Engineering (Enterprise Client):</strong> Developed and evaluated GenAI skills, agentic workflows, and prompt pipelines for enterprise computer vision models including <strong>TextOCR</strong>, <strong>Barcode Finder</strong>, <strong>Picture Proof of Delivery (PPOD)</strong>, and <strong>Product Recognition</strong>.</li>
-                <li><strong>End-to-End Test Automation:</strong> Built and maintained automated E2E and regression test suites using <strong>Robot Framework</strong> and <strong>Python</strong> to validate model behavior, edge cases, and multi-device deployment readiness.</li>
-                <li><strong>Performance Telemetry &amp; ELK Observability:</strong> Measured and analyzed model inference time and model loading latency; engineered an <strong>ELK Stack</strong> (Elasticsearch, Logstash, Kibana) pipeline with Kibana dashboards to surface bottlenecks.</li>
-                <li><strong>On-Demand NAS Dataset Orchestration:</strong> Integrated an in-house NAS storage workflow to store, manage, and retrieve large-scale test datasets on demand across multiple target devices.</li>
-                <li><strong>Telecom Core Continuity:</strong> Completed 4G Diameter CI/CD and Kubernetes testbed automation initiatives before transitioning to the Vision AI engagement.</li>
-              </ul>
-            </article>
+        <div class="hint-banner">
+          <span>&#128161; <strong>Interactive Timeline:</strong> Click any role card below to expand technical specifics, tools, and impact.</span>
+          <div class="hint-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-expand-group="exp" data-expand-mode="open">Expand All</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-expand-group="exp" data-expand-mode="close">Collapse All</button>
+          </div>
+        </div>
 
-            <article class="glass-card">
-              <div class="exp-card-header">
-                <div class="exp-company-block">
-                  <div class="company-logo-pill">
-                    <img src="images/telaverge-logo.png" alt="Telaverge Communications" class="company-logo" height="26" />
+        <div class="exp-layout">
+          <div class="glass-card company-group-card">
+            <div class="company-group-head" style="flex-direction: column; align-items: stretch; gap: 0.45rem;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                <div class="company-logo-pill">
+                  <img src="images/telaverge-logo.png" alt="Telaverge Communications" class="company-logo" height="26" />
+                </div>
+                <span class="exp-date">Dec 2024 – Present</span>
+              </div>
+              <div class="company-meta-line" style="margin-top: 0;">
+                <strong>Telaverge Communications</strong> &bull; 2 yrs 1 mo &bull; Bengaluru, Karnataka, India &middot; Hybrid
+              </div>
+            </div>
+
+            <div class="linkedin-timeline">
+              <!-- Role 1 -->
+              <div class="timeline-item expand-card" data-group="exp">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="expand-trigger" aria-expanded="false">
+                  <div class="expand-head">
+                    <div>
+                      <h3 class="exp-role">Software Engineer – R&amp;D</h3>
+                      <div class="exp-submeta">Full-time &bull; Enterprise Vision AI &amp; Telecom Core</div>
+                    </div>
+                    <span class="exp-date">Sep 2025 – Present &middot; 1 yr 4 mos</span>
                   </div>
-                  <div>
-                    <div class="exp-company">Telaverge Communications &bull; Bengaluru, India (Hybrid)</div>
-                    <h3 class="exp-role">Software Engineer – R&amp;D (Internship)</h3>
+                  <p class="expand-teaser">
+                    Developing GenAI skills &amp; agentic workflows for enterprise Vision AI models, Robot Framework automation, ELK telemetry, and on-demand NAS datasets.
+                  </p>
+                  <div class="expand-footer-cue">
+                    <span class="cue-label" data-open-label="Click to collapse specifics" data-closed-label="Click to expand specifics">Click to expand specifics</span>
+                    <span class="expand-chevron">&#9662;</span>
+                  </div>
+                </button>
+
+                <div class="expand-body">
+                  <div class="expand-body-inner">
+                    <div class="expand-body-content">
+                      <ul class="exp-bullets">
+                        <li><strong>GenAI &amp; Vision AI Engineering (Enterprise Client):</strong> Developed and evaluated GenAI skills, agentic workflows, and prompt pipelines for enterprise computer vision models including <strong>TextOCR</strong>, <strong>Barcode Finder</strong>, <strong>Picture Proof of Delivery (PPOD)</strong>, and <strong>Product Recognition</strong>.</li>
+                        <li><strong>End-to-End Test Automation:</strong> Built and maintained automated E2E and regression test suites using <strong>Robot Framework</strong> and <strong>Python</strong> to validate model behavior, edge cases, and multi-device deployment readiness.</li>
+                        <li><strong>Performance Telemetry &amp; ELK Observability:</strong> Measured and analyzed model inference time and model loading latency; engineered an <strong>ELK Stack</strong> (Elasticsearch, Logstash, Kibana) pipeline with Kibana dashboards to surface bottlenecks.</li>
+                        <li><strong>On-Demand NAS Dataset Orchestration:</strong> Integrated an in-house NAS storage workflow to store, manage, and retrieve large-scale test datasets on demand across multiple target devices.</li>
+                        <li><strong>Telecom Core Continuity:</strong> Completed 4G Diameter CI/CD and Kubernetes testbed automation initiatives before transitioning to the Vision AI client engagement.</li>
+                      </ul>
+                      <div class="tag-row">
+                        <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
+                        <span class="tag"><img src="images/tech/robotframework.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Robot Framework</span>
+                        <span class="tag">GenAI Workflows</span>
+                        <span class="tag"><img src="images/tech/elasticsearch.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />ELK Stack</span>
+                        <span class="tag">In-House NAS</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <span class="exp-date">Dec 2024 – Aug 2025</span>
               </div>
-              <ul class="exp-bullets">
-                <li><strong>4G Diameter Protocol Tooling:</strong> Built Python scripts and utilities for 4G Diameter protocol testing, message simulation, and automated log and packet analysis.</li>
-                <li><strong>Containerized Testbeds &amp; CI/CD:</strong> Containerized and deployed telecom testbeds and microservices on Linux using <strong>Docker</strong> and <strong>Kubernetes (K8s)</strong> alongside automated CI/CD pipelines for 4G/LTE core nodes.</li>
-                <li><strong>Network Traffic Debugging:</strong> Captured and inspected network traffic with <strong>Wireshark</strong> to debug Diameter signaling flows and resolve protocol compliance issues.</li>
-              </ul>
-            </article>
+
+              <!-- Role 2 -->
+              <div class="timeline-item expand-card" data-group="exp">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="expand-trigger" aria-expanded="false">
+                  <div class="expand-head">
+                    <div>
+                      <h3 class="exp-role">Software Engineer – R&amp;D</h3>
+                      <div class="exp-submeta">Internship &bull; 4G Diameter &amp; Cloud-Native Testbeds</div>
+                    </div>
+                    <span class="exp-date">Dec 2024 – Aug 2025 &middot; 9 mos</span>
+                  </div>
+                  <p class="expand-teaser">
+                    Built Python tooling for 4G Diameter protocol testing, containerized Docker/Kubernetes testbeds on Linux, and debugged traffic with Wireshark.
+                  </p>
+                  <div class="expand-footer-cue">
+                    <span class="cue-label" data-open-label="Click to collapse specifics" data-closed-label="Click to expand specifics">Click to expand specifics</span>
+                    <span class="expand-chevron">&#9662;</span>
+                  </div>
+                </button>
+
+                <div class="expand-body">
+                  <div class="expand-body-inner">
+                    <div class="expand-body-content">
+                      <ul class="exp-bullets">
+                        <li><strong>4G Diameter Protocol Tooling:</strong> Built Python scripts and utilities for 4G Diameter protocol testing, message simulation, and automated log and packet analysis.</li>
+                        <li><strong>Containerized Testbeds &amp; CI/CD:</strong> Containerized and deployed telecom testbeds and microservices on Linux using <strong>Docker</strong> and <strong>Kubernetes (K8s)</strong> alongside automated CI/CD pipelines for 4G/LTE core network nodes.</li>
+                        <li><strong>Network Traffic Debugging:</strong> Captured and inspected network traffic with <strong>Wireshark</strong> to debug Diameter signaling flows and resolve protocol compliance issues.</li>
+                      </ul>
+                      <div class="tag-row">
+                        <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
+                        <span class="tag">4G Diameter</span>
+                        <span class="tag"><img src="images/tech/docker.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Docker</span>
+                        <span class="tag"><img src="images/tech/kubernetes.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Kubernetes</span>
+                        <span class="tag"><img src="images/tech/wireshark.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Wireshark</span>
+                        <span class="tag"><img src="images/tech/linux.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Linux</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <aside class="glass-card pipeline-card">
@@ -203,9 +320,14 @@
       </div>
     </section>
 
-    <!-- Projects Showcase -->
-    <section id="projects" class="reveal">
+    <!-- VIEW 3: PROJECTS -->
+    <section class="view-panel" data-view="projects">
       <div class="container">
+        <div class="view-topbar">
+          <button type="button" class="view-nav-btn" data-nav-view="home">&larr; Back to Overview</button>
+          <button type="button" class="view-nav-btn" data-nav-view="skills">Next: Skills &rarr;</button>
+        </div>
+
         <div class="section-head">
           <div>
             <div class="section-eyebrow">02 / Projects</div>
@@ -219,9 +341,17 @@
           </div>
         </div>
 
+        <div class="hint-banner">
+          <span>&#128161; <strong>Project Details:</strong> Click any project card to expand its architecture and implementation notes.</span>
+          <div class="hint-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-expand-group="proj" data-expand-mode="open">Expand All</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-expand-group="proj" data-expand-mode="close">Collapse All</button>
+          </div>
+        </div>
+
         <div class="projects-grid">
           <!-- Pocket NAS -->
-          <article class="glass-card project-card" data-category="systems fullstack">
+          <article class="glass-card project-card expand-card" data-group="proj" data-category="systems fullstack">
             <div>
               <div class="project-visual" aria-hidden="true">
                 <svg viewBox="0 0 420 156" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
@@ -237,21 +367,37 @@
                   <text x="252" y="100" fill="#34d399" font-family="monospace" font-size="10">AES-GCM-256 LOCK</text>
                 </svg>
               </div>
-              <div class="project-top">
-                <span class="project-badge live">Ongoing &bull; Systems &amp; Crypto</span>
-              </div>
-              <h3 class="project-title">Pocket NAS &ndash; Encrypted Portable Storage Server</h3>
-              <p class="project-desc">
-                Two-process portable NAS architecture isolating hardware access from the web tier. A C++20 hardware agent
-                monitors drives and emits atomic JSON snapshots every 5s, while a Python FastAPI server handles Bearer auth,
-                path-traversal guards, HTTP byte-range (<code>206</code>) media streaming, and WebCrypto (<code>PBKDF2</code> + <code>AES-GCM-256</code>) encrypted device management.
-              </p>
-              <div class="tag-row">
-                <span class="tag"><img src="images/tech/cplusplus.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />C++20</span>
-                <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
-                <span class="tag"><img src="images/tech/fastapi.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />FastAPI</span>
-                <span class="tag">WebCrypto AES-GCM</span>
-                <span class="tag">Cloudflare Tunnel</span>
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="project-top">
+                  <span class="project-badge live">Ongoing &bull; Systems &amp; Crypto</span>
+                </div>
+                <h3 class="project-title">Pocket NAS &ndash; Encrypted Portable Storage Server</h3>
+                <p class="project-summary">
+                  Plug-and-play encrypted portable NAS splitting drive monitoring (C++20) from media streaming &amp; auth (Python FastAPI).
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide architecture details" data-closed-label="Click to expand architecture">Click to expand architecture</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Process Isolation:</strong> C++20 hardware agent tracks drive presence/capacity and writes atomic JSON snapshots every 5s.</li>
+                      <li><strong>Secure Media API:</strong> FastAPI handles Bearer auth (<code>secrets.compare_digest</code>), path-traversal guards, HTTP byte-range (<code>206</code>) streaming, and <code>pytest</code> checks.</li>
+                      <li><strong>Client Encryption &amp; Tunnels:</strong> WebCrypto (<code>PBKDF2</code> + <code>AES-GCM-256</code>) multi-device registry with optional Cloudflare Quick Tunnel &amp; GitHub Gist discovery.</li>
+                    </ul>
+                    <div class="tag-row">
+                      <span class="tag"><img src="images/tech/cplusplus.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />C++20</span>
+                      <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
+                      <span class="tag"><img src="images/tech/fastapi.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />FastAPI</span>
+                      <span class="tag">WebCrypto AES-GCM</span>
+                      <span class="tag">Cloudflare Tunnel</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="project-footer">
@@ -260,7 +406,7 @@
           </article>
 
           <!-- NIDS -->
-          <article class="glass-card project-card" data-category="systems">
+          <article class="glass-card project-card expand-card" data-group="proj" data-category="systems">
             <div>
               <div class="project-visual" aria-hidden="true">
                 <svg viewBox="0 0 420 156" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
@@ -273,21 +419,36 @@
                   <text x="160" y="136" fill="#6ee7b7" font-family="monospace" font-size="9.5">SCAPY LIVE FILTER</text>
                 </svg>
               </div>
-              <div class="project-top">
-                <span class="project-badge">Network Security</span>
-              </div>
-              <h3 class="project-title">High-Performance Network Intrusion Detection System</h3>
-              <p class="project-desc">
-                Real-time network traffic monitoring and intrusion detection suite combining Snort IDS signature rules, a
-                high-throughput Rust (<code>pcap</code> / <code>etherparse</code>) packet sniffer, Python/Scapy live capture,
-                and a Tkinter Security Event Viewer categorizing threats (SYN/UDP scans, ICMP sweeps, SSH brute force, SQLi, EternalBlue) with mitigation guidance.
-              </p>
-              <div class="tag-row">
-                <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
-                <span class="tag">Scapy</span>
-                <span class="tag"><img src="images/tech/snort.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Snort</span>
-                <span class="tag"><img src="images/tech/rust.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Rust (pcap)</span>
-                <span class="tag">Tkinter</span>
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="project-top">
+                  <span class="project-badge">Network Security</span>
+                </div>
+                <h3 class="project-title">High-Performance Network Intrusion Detection System</h3>
+                <p class="project-summary">
+                  Real-time traffic capture and intrusion rule engine combining Snort IDS, Rust packet sniffing, and Python/Scapy.
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide architecture details" data-closed-label="Click to expand architecture">Click to expand architecture</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Multi-Engine Inspection:</strong> Integrates Snort IDS signature detection with a Rust (<code>pcap</code> / <code>etherparse</code>) live traffic analyzer and Python/Scapy packet sniffer.</li>
+                      <li><strong>Security Event Viewer:</strong> Tkinter rule explorer categorizing TCP SYN/UDP scans, ICMP sweeps, SSH brute force, SQL injection, and EternalBlue with severity and mitigation steps.</li>
+                    </ul>
+                    <div class="tag-row">
+                      <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
+                      <span class="tag">Scapy</span>
+                      <span class="tag"><img src="images/tech/snort.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Snort</span>
+                      <span class="tag"><img src="images/tech/rust.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Rust (pcap)</span>
+                      <span class="tag">Tkinter</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="project-footer">
@@ -296,7 +457,7 @@
           </article>
 
           <!-- NextWatch -->
-          <article class="glass-card project-card" data-category="fullstack">
+          <article class="glass-card project-card expand-card" data-group="proj" data-category="fullstack">
             <div>
               <div class="project-visual" aria-hidden="true">
                 <svg viewBox="0 0 420 156" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
@@ -316,21 +477,36 @@
                   <text x="24" y="136" fill="#c7d2fe" font-family="monospace" font-size="10">NEXTWATCH &bull; TMDB + CLOUD FIRESTORE</text>
                 </svg>
               </div>
-              <div class="project-top">
-                <span class="project-badge">Serverless Full-Stack</span>
-              </div>
-              <h3 class="project-title">NextWatch &ndash; Serverless Media Recommendation App</h3>
-              <p class="project-desc">
-                Serverless movie and TV discovery platform built with React 19, TypeScript, Vite, and Tailwind CSS. Features
-                Firebase Google Sign-In, 5-title onboarding taste calibration, debounced TMDB search, real-time 4-way
-                reactions persisted in Cloud Firestore, and automated GitHub Actions deployment to GitHub Pages.
-              </p>
-              <div class="tag-row">
-                <span class="tag"><img src="images/tech/typescript.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />TypeScript</span>
-                <span class="tag"><img src="images/tech/react.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />React 19</span>
-                <span class="tag"><img src="images/tech/vitejs.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Vite</span>
-                <span class="tag"><img src="images/tech/firebase.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Cloud Firestore</span>
-                <span class="tag"><img src="images/tech/githubactions.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />GitHub Actions</span>
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="project-top">
+                  <span class="project-badge">Serverless Full-Stack</span>
+                </div>
+                <h3 class="project-title">NextWatch &ndash; Serverless Media Recommendation App</h3>
+                <p class="project-summary">
+                  Swipe, vote, and discover movies &amp; TV shows built with React 19, TypeScript, Vite, TMDB API, and Cloud Firestore.
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide architecture details" data-closed-label="Click to expand architecture">Click to expand architecture</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Serverless State &amp; Auth:</strong> Firebase Google Sign-In, 5-title onboarding taste profile, and real-time reaction syncing under <code>users/{uid}/reactions/{tmdbId}</code>.</li>
+                      <li><strong>Discovery &amp; Delivery:</strong> Debounced TMDB search, focus/grid feed modes, fallback demo mode, and automated GitHub Actions deployment to GitHub Pages.</li>
+                    </ul>
+                    <div class="tag-row">
+                      <span class="tag"><img src="images/tech/typescript.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />TypeScript</span>
+                      <span class="tag"><img src="images/tech/react.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />React 19</span>
+                      <span class="tag"><img src="images/tech/vitejs.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Vite</span>
+                      <span class="tag"><img src="images/tech/firebase.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Cloud Firestore</span>
+                      <span class="tag"><img src="images/tech/githubactions.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />GitHub Actions</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="project-footer">
@@ -339,7 +515,7 @@
           </article>
 
           <!-- ViTA -->
-          <article class="glass-card project-card" data-category="ai">
+          <article class="glass-card project-card expand-card" data-group="proj" data-category="ai">
             <div>
               <div class="project-visual">
                 <img src="images/vita-preview.jpg" alt="ViTA Real-Time ASL Translation Demo Preview" />
@@ -347,21 +523,36 @@
                   <span class="play-pill">&#9654; Watch ASL Demo</span>
                 </button>
               </div>
-              <div class="project-top">
-                <span class="project-badge live">Best Paper Award &bull; Computer Vision</span>
-              </div>
-              <h3 class="project-title">ViTA &ndash; Visual Translation Assistance</h3>
-              <p class="project-desc">
-                Real-time American Sign Language (ASL) to text and speech translation system. Led ML pipeline design using
-                custom-trained TensorFlow and MediaPipe landmark models, OpenCV frame processing, a Tkinter interface,
-                and <code>pyttsx3</code> text-to-speech synthesis.
-              </p>
-              <div class="tag-row">
-                <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
-                <span class="tag"><img src="images/tech/tensorflow.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />TensorFlow</span>
-                <span class="tag">MediaPipe</span>
-                <span class="tag"><img src="images/tech/opencv.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />OpenCV</span>
-                <span class="tag">pyttsx3</span>
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="project-top">
+                  <span class="project-badge live">Best Paper Award &bull; Computer Vision</span>
+                </div>
+                <h3 class="project-title">ViTA &ndash; Visual Translation Assistance</h3>
+                <p class="project-summary">
+                  Real-time American Sign Language (ASL) to text and speech translation using MediaPipe, TensorFlow, and OpenCV.
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide architecture details" data-closed-label="Click to expand architecture">Click to expand architecture</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Computer Vision Pipeline:</strong> Trained a custom hand-gesture classifier using TensorFlow &amp; MediaPipe landmarks with OpenCV real-time video capture.</li>
+                      <li><strong>Accessible Output:</strong> Built a Tkinter desktop interface with PIL image handling and <code>pyttsx3</code> offline text-to-speech synthesis; awarded Best Paper at NSRTMSSF 2023.</li>
+                    </ul>
+                    <div class="tag-row">
+                      <span class="tag"><img src="images/tech/python.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />Python</span>
+                      <span class="tag"><img src="images/tech/tensorflow.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />TensorFlow</span>
+                      <span class="tag">MediaPipe</span>
+                      <span class="tag"><img src="images/tech/opencv.svg" alt="" class="tech-ico" width="13" height="13" loading="lazy" />OpenCV</span>
+                      <span class="tag">pyttsx3</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="project-footer">
@@ -372,15 +563,20 @@
       </div>
     </section>
 
-    <!-- Technical Skills Bento -->
-    <section id="skills" class="reveal">
+    <!-- VIEW 4: SKILLS -->
+    <section class="view-panel" data-view="skills">
       <div class="container">
+        <div class="view-topbar">
+          <button type="button" class="view-nav-btn" data-nav-view="home">&larr; Back to Overview</button>
+          <button type="button" class="view-nav-btn" data-nav-view="education">Next: Education &rarr;</button>
+        </div>
+
         <div class="section-head">
           <div>
             <div class="section-eyebrow">03 / Capabilities</div>
             <h2 class="section-title">Technical Arsenal</h2>
           </div>
-          <p class="section-subtitle">Tools and technologies used across production R&amp;D environments and engineering projects.</p>
+          <p class="section-subtitle">Languages, AI tooling, cloud infrastructure, and observability stacks used across R&amp;D and engineering builds.</p>
         </div>
 
         <div class="bento-grid">
@@ -438,46 +634,232 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Education & Achievements -->
-        <div id="credentials" class="edu-awards-grid">
-          <div class="glass-card edu-card">
-            <div>
-              <div class="edu-header">
-                <div class="section-eyebrow" style="margin: 0;">Education</div>
-                <div class="edu-logo-pill">
-                  <img src="images/presidency-official-logo.svg" alt="Presidency University Emblem" height="30" />
+    <!-- VIEW 5: EDUCATION, SCHOOLING, LEADERSHIP & CERTIFICATIONS -->
+    <section class="view-panel" data-view="education">
+      <div class="container">
+        <div class="view-topbar">
+          <button type="button" class="view-nav-btn" data-nav-view="home">&larr; Back to Overview</button>
+          <button type="button" class="view-nav-btn" data-nav-view="contact">Next: Contact &rarr;</button>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">04 / Education &amp; Background</div>
+            <h2 class="section-title">Academics, Leadership &amp; Milestones</h2>
+          </div>
+          <p class="section-subtitle">
+            University, pre-university schooling, leadership roles, research publication, and certifications.
+          </p>
+        </div>
+
+        <div class="hint-banner">
+          <span>&#128161; <strong>Interactive Background:</strong> Click any school, leadership role, or credential card to expand details.</span>
+          <div class="hint-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-expand-group="edu" data-expand-mode="open">Expand All</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-expand-group="edu" data-expand-mode="close">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="edu-layout">
+          <!-- Academic Timeline -->
+          <div class="glass-card company-group-card">
+            <div class="company-group-head">
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 0.2rem;">Academic Timeline</div>
+                <h3 style="margin: 0;">College &amp; Schooling</h3>
+              </div>
+              <span class="exp-date">2019 – 2025</span>
+            </div>
+
+            <div class="linkedin-timeline">
+              <!-- College -->
+              <div class="timeline-item expand-card" data-group="edu">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="expand-trigger" aria-expanded="false">
+                  <div class="edu-logo-pill">
+                    <img src="images/presidency-official-logo.svg" alt="Presidency University" height="26" />
+                  </div>
+                  <div class="expand-head">
+                    <div>
+                      <h4 class="exp-role">Presidency University, Bengaluru</h4>
+                      <div class="exp-submeta">B.E. in Cyber Security &bull; CGPA: 7.39 / 10</div>
+                    </div>
+                    <span class="exp-date">Dec 2021 – Jun 2025</span>
+                  </div>
+                  <p class="expand-teaser">
+                    Undergraduate degree in Computer Science &amp; Cyber Security with hands-on research, hackathons, and club leadership.
+                  </p>
+                  <div class="expand-footer-cue">
+                    <span class="cue-label" data-open-label="Hide coursework" data-closed-label="Click to view coursework">Click to view coursework</span>
+                    <span class="expand-chevron">&#9662;</span>
+                  </div>
+                </button>
+                <div class="expand-body">
+                  <div class="expand-body-inner">
+                    <div class="expand-body-content">
+                      <strong style="font-size: 0.85rem; color: var(--text);">Relevant Coursework:</strong>
+                      <div class="coursework-grid">
+                        <span class="course-chip">Data Structures</span>
+                        <span class="course-chip">Operating Systems</span>
+                        <span class="course-chip">Computer Networks</span>
+                        <span class="course-chip">Cloud Computing</span>
+                        <span class="course-chip">AIML</span>
+                        <span class="course-chip">Cyber Forensics</span>
+                        <span class="course-chip">Database Management</span>
+                        <span class="course-chip">Data Mining</span>
+                        <span class="course-chip">Storage Area Networks</span>
+                        <span class="course-chip">Software Engineering</span>
+                        <span class="course-chip">Theory of Computation</span>
+                        <span class="course-chip">Statistics</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <h3 style="margin: 0 0 0.35rem;">Presidency University</h3>
-              <p style="margin: 0 0 0.5rem; color: var(--accent); font-size: 0.92rem; font-weight: 600;">
-                B.E. in Cyber Security &bull; Dec 2021 – Jun 2025
-              </p>
-              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
-                Bengaluru, Karnataka &bull; CGPA: <strong style="color: var(--text);">7.39 / 10</strong>
-              </p>
+
+              <!-- Pre-University / School -->
+              <div class="timeline-item expand-card" data-group="edu">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <button type="button" class="expand-trigger" aria-expanded="false">
+                  <div class="expand-head">
+                    <div>
+                      <h4 class="exp-role">Whitefield Global Pre-University</h4>
+                      <div class="exp-submeta">Senior Secondary (12th) &bull; Bengaluru, Karnataka</div>
+                    </div>
+                    <span class="exp-date">Jun 2019 – Jun 2021</span>
+                  </div>
+                  <p class="expand-teaser">
+                    Completed Senior Secondary education with <strong>81.17%</strong>.
+                  </p>
+                  <div class="expand-footer-cue">
+                    <span class="cue-label" data-open-label="Hide details" data-closed-label="Click to expand details">Click to expand details</span>
+                    <span class="expand-chevron">&#9662;</span>
+                  </div>
+                </button>
+                <div class="expand-body">
+                  <div class="expand-body-inner">
+                    <div class="expand-body-content">
+                      <ul class="exp-bullets">
+                        <li><strong>Stream &amp; Score:</strong> Senior Secondary (Pre-University), graduated with <strong>81.17%</strong> in Bengaluru, Karnataka.</li>
+                        <li>Built early foundations in programming, mathematics, and computing prior to engineering school.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="glass-card">
-            <div class="section-eyebrow">Publications &amp; Leadership</div>
-            <h3 style="margin: 0 0 0.75rem;">Milestones &amp; Recognition</h3>
-            <ul class="award-list">
-              <li><strong>Best Paper Award (NSRTMSSF 2023):</strong> Published <em>&ldquo;ViTA &ndash; Visual Translation Assistance Using Computer Vision&rdquo;</em> (UID: 0076).</li>
-              <li><strong>Smart India Hackathon 2023:</strong> 2nd Place (Internal Level) for Smart Parking Solution (SPS); also built Taskify at <strong>NMIT HACKS 2023</strong>.</li>
-              <li><strong>Leadership &amp; Engineering Teams:</strong> Vice President, Build Club; Innovative Projects Lead (Raspberry Pi &amp; Python &ndash; Top 10 / 500 teams); Communication Head, International Rover Design Challenge (IRDC).</li>
-            </ul>
+          <!-- Leadership, Publications & Certifications -->
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="glass-card expand-card" data-group="edu">
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="expand-head">
+                  <div>
+                    <div class="section-eyebrow" style="margin-bottom: 0.2rem;">Leadership &amp; Extracurriculars</div>
+                    <h3 class="exp-role">Clubs, Rovers &amp; Team Leadership</h3>
+                  </div>
+                  <span class="exp-date">3 Roles</span>
+                </div>
+                <p class="expand-teaser">
+                  Vice President at Build Club, Innovative Projects Lead (Top 10/500), and IRDC Communication Head.
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide leadership details" data-closed-label="Click to expand leadership">Click to expand leadership</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Vice President, Build Club (Presidency University):</strong> Organized technical events and hands-on engineering workshops to foster innovation and build a collaborative student community.</li>
+                      <li><strong>Team Lead, Innovative Projects (Raspberry Pi &amp; Python):</strong> Led a 6-member team delivering a hardware-software prototype ranked <strong>Top 10 out of 500</strong> university projects.</li>
+                      <li><strong>Communication Head, International Rover Design Challenge (IRDC):</strong> Spearheaded rover-to-control-station communication architecture, optimizing link reliability during competition.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card expand-card" data-group="edu">
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="expand-head">
+                  <div>
+                    <div class="section-eyebrow" style="margin-bottom: 0.2rem;">Research &amp; Hackathons</div>
+                    <h3 class="exp-role">Publications &amp; Awards</h3>
+                  </div>
+                  <span class="exp-date">3 Milestones</span>
+                </div>
+                <p class="expand-teaser">
+                  NSRTMSSF 2023 Best Paper Award, Smart India Hackathon 2023 (2nd Place), and NMIT HACKS 2023.
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide milestones" data-closed-label="Click to expand milestones">Click to expand milestones</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Best Paper Award (NSRTMSSF 2023):</strong> Published <em>&ldquo;ViTA &ndash; Visual Translation Assistance Using Computer Vision&rdquo;</em> (UID: 0076).</li>
+                      <li><strong>Smart India Hackathon 2023 (Internal Level):</strong> 2nd Place for <em>Smart Parking Solution (SPS)</em> using real-time vehicle detection &amp; ML demand prediction.</li>
+                      <li><strong>National Level Hackathon (NMIT HACKS 2023):</strong> Built <em>Taskify</em>, an Android + Python/Flask student study manager integrated with the GPT-3 API.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card expand-card" data-group="edu">
+              <button type="button" class="expand-trigger" aria-expanded="false">
+                <div class="expand-head">
+                  <div>
+                    <div class="section-eyebrow" style="margin-bottom: 0.2rem;">Credentials</div>
+                    <h3 class="exp-role">Certifications</h3>
+                  </div>
+                  <span class="exp-date">3 Courses</span>
+                </div>
+                <p class="expand-teaser">
+                  Data Science with Python (Simplilearn), Challenges in JAVA, and Mobile Application Development.
+                </p>
+                <div class="expand-footer-cue">
+                  <span class="cue-label" data-open-label="Hide certifications" data-closed-label="Click to expand certifications">Click to expand certifications</span>
+                  <span class="expand-chevron">&#9662;</span>
+                </div>
+              </button>
+              <div class="expand-body">
+                <div class="expand-body-inner">
+                  <div class="expand-body-content">
+                    <ul class="exp-bullets">
+                      <li><strong>Data Science with Python</strong> &mdash; Conducted by Simplilearn</li>
+                      <li><strong>Challenges in JAVA</strong> &mdash; Conducted by SOE, Presidency University</li>
+                      <li><strong>Mobile Application Development</strong> &mdash; Conducted by SOE, Presidency University</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="reveal">
+    <!-- VIEW 6: CONTACT -->
+    <section class="view-panel" data-view="contact">
       <div class="container">
+        <div class="view-topbar">
+          <button type="button" class="view-nav-btn" data-nav-view="home">&larr; Back to Overview</button>
+          <button type="button" class="view-nav-btn" data-nav-view="experience">Review Experience &rarr;</button>
+        </div>
+
         <div class="glass-card contact-card">
           <div>
-            <div class="section-eyebrow">04 / Contact</div>
+            <div class="section-eyebrow">05 / Contact</div>
             <h2 class="section-title" style="margin-bottom: 0.6rem;">Let's Build Something Meaningful</h2>
             <p class="section-subtitle">
               Based in Bengaluru, Karnataka. Always open to discussing R&amp;D engineering, Vision AI / GenAI tooling,
