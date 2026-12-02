@@ -759,18 +759,27 @@ section {
   margin-bottom: 0.85rem;
 }
 
-.exp-company-row {
+.exp-company-block {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
 
-.company-badge {
-  width: 40px;
-  height: 40px;
+.company-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
   border-radius: 10px;
-  flex-shrink: 0;
+  background: rgba(7, 11, 20, 0.85);
+  border: 1px solid var(--border);
+}
+
+.company-logo {
+  height: 26px;
+  width: auto;
   display: block;
+  object-fit: contain;
 }
 
 .exp-company {
