@@ -1,6 +1,42 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0. Dynamic Duration Calculator (inclusive months, LinkedIn-style)
+  function calcInclusiveMonths(startYm, endYm = null) {
+    const [sy, sm] = startYm.split('-').map(Number);
+    let ey, em;
+    if (endYm) {
+      [ey, em] = endYm.split('-').map(Number);
+    } else {
+      const now = new Date();
+      ey = now.getFullYear();
+      em = now.getMonth() + 1;
+    }
+    return Math.max(1, (ey - sy) * 12 + (em - sm) + 1);
+  }
+
+  function formatDuration(totalMonths) {
+    const yrs = Math.floor(totalMonths / 12);
+    const mos = totalMonths % 12;
+    const parts = [];
+    if (yrs > 0) parts.push(`${yrs} ${yrs === 1 ? 'yr' : 'yrs'}`);
+    if (mos > 0) parts.push(`${mos} ${mos === 1 ? 'mo' : 'mos'}`);
+    return parts.join(' ') || '1 mo';
+  }
+
+  function updateDynamicDurations() {
+    document.querySelectorAll('[data-duration-start]').forEach((el) => {
+      const start = el.dataset.durationStart;
+      const end = el.dataset.durationEnd || null;
+      const prefix = el.dataset.durationPrefix || '';
+      const dur = formatDuration(calcInclusiveMonths(start, end));
+      el.textContent = `${prefix}${dur}`;
+    });
+    const footerYear = document.getElementById('footer-year');
+    if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+  }
+  updateDynamicDurations();
+
   // 1. SPA View Router (Overview + Focused Section Views)
   const VIEWS = ['home', 'experience', 'projects', 'skills', 'education', 'contact'];
   const viewPanels = document.querySelectorAll('.view-panel[data-view]');
@@ -208,10 +244,10 @@
   const typedEl = document.getElementById('typed-role');
   if (typedEl) {
     const phrases = [
-      '4G Telecom Core & Cloud-Native Testbeds',
-      'Enterprise Vision AI & GenAI Workflows',
-      'Robot Framework & ELK Stack Observability',
-      'Encrypted NAS & Network Security Systems',
+      '4G Diameter & Cloud Test Infrastructure',
+      'Vision AI Automation & GenAI Skills',
+      'Robot Framework & ELK Dashboards',
+      'Backend Systems & Network Tooling',
     ];
     if (prefersReducedMotion) {
       typedEl.textContent = phrases[0];
@@ -252,55 +288,58 @@
   const terminalInput = document.getElementById('terminal-input');
   const chipButtons = document.querySelectorAll('.chip-btn');
 
+  const totalExpStr = formatDuration(calcInclusiveMonths('2024-12'));
+  const ftExpStr = formatDuration(calcInclusiveMonths('2025-09'));
+
   const COMMANDS = {
     help: [
       'Available commands:',
-      '  whoami      - Role & engineering focus',
-      '  experience  - Telaverge R&D career timeline',
-      '  vision-ai   - Enterprise Vision AI & GenAI workflow',
-      '  telecom     - 4G Diameter & K8s/Docker stack',
+      '  whoami      - Role & background',
+      '  experience  - Telaverge Communications timeline',
+      '  vision-ai   - Vision AI & GenAI automation work',
+      '  telecom     - 4G Diameter, Linux, Docker & K8s work',
       '  projects    - Pocket NAS, NIDS, NextWatch, ViTA',
-      '  skills      - Core languages, cloud & observability tools',
+      '  skills      - Languages, tools & infrastructure',
       '  education   - University, school & certifications',
       '  awards      - Publications, hackathons & leadership',
-      '  ping        - Check R&D system status',
+      '  contact     - Email, LinkedIn & GitHub',
       '  clear       - Clear terminal screen',
     ],
     whoami: [
-      'Prince Gupta — Software Engineer – R&D @ Telaverge Communications',
+      `Prince Gupta — Software Engineer – R&D @ Telaverge Communications (${totalExpStr})`,
       'Location : Bengaluru, Karnataka, India (Hybrid)',
       'Degree   : B.E. Cyber Security, Presidency University (CGPA 7.39)',
-      'Focus    : Vision AI & GenAI Automation | 4G Telecom Core | Systems',
+      'Focus    : Vision AI & GenAI | Test Automation | 4G Telecom | Backend Systems',
     ],
     experience: [
-      '[Sep 2025 – Present] Software Engineer – R&D (Full-time)',
-      '  • GenAI skills & prompts for TextOCR, Barcode, PPOD & Product Rec.',
-      '  • Robot Framework + Python E2E automation across multiple devices',
-      '  • Inference/loading telemetry via ELK Stack + Kibana dashboards',
-      '  • On-demand large dataset orchestration using In-House NAS',
+      `[Sep 2025 – Present · ${ftExpStr}] Software Engineer – R&D (Full-time)`,
+      '  • GenAI skills & prompts for TextOCR, Barcode Finder, PPOD & Product Recognition',
+      '  • Robot Framework + Python E2E automation across test devices',
+      '  • Inference & loading time tracking with ELK Stack + Kibana dashboards',
+      '  • On-demand test dataset storage/retrieval using an in-house NAS',
       '',
-      '[Dec 2024 – Aug 2025] Software Engineer – R&D (Internship)',
-      '  • 4G Diameter protocol Python tooling, simulation & packet analysis',
-      '  • Docker + Kubernetes (K8s) containerized testbeds & CI/CD on Linux',
-      '  • Wireshark traffic capture & Diameter signaling debugging',
+      '[Dec 2024 – Aug 2025 · 9 mos] Software Engineer – R&D (Internship)',
+      '  • Python scripts for 4G Diameter testing, simulation & packet/log checks',
+      '  • Containerized testbeds on Linux with Docker & Kubernetes (K8s)',
+      '  • Wireshark packet capture & Diameter flow debugging',
     ],
     'vision-ai': [
-      'Pipeline :: Enterprise Vision AI & GenAI Engineering',
+      'Workstream :: Vision AI & GenAI Engineering',
       '  Models   : TextOCR | Barcode Finder | PPOD | Product Recognition',
-      '  GenAI    : Agentic workflows, prompt pipelines & skill evaluation',
-      '  Testing  : Robot Framework + Python multi-device regression suites',
-      '  Telemetry: Inference & load latency -> ELK Stack -> Kibana',
-      '  Storage  : In-House NAS for on-demand large test datasets',
+      '  GenAI    : Skill & prompt development/evaluation',
+      '  Testing  : Robot Framework + Python automated suites',
+      '  Metrics  : Inference & load time logged to ELK Stack -> Kibana',
+      '  Storage  : In-house NAS for on-demand large datasets across devices',
     ],
     telecom: [
-      'Pipeline :: 4G/LTE Diameter & Cloud-Native Testbeds',
-      '  Protocol : 4G Diameter signaling, simulation & log decoding',
-      '  Analysis : Wireshark packet inspection & protocol debugging',
-      '  Infra    : Docker + Kubernetes (K8s) microservices on Linux',
-      '  Delivery : Automated CI/CD regression suites for LTE core nodes',
+      'Workstream :: 4G Diameter & Cloud Testbeds',
+      '  Protocol : 4G Diameter signaling, simulation & log analysis',
+      '  Debug    : Wireshark packet capture & trace inspection',
+      '  Infra    : Docker + Kubernetes (K8s) on Linux',
+      '  CI/CD    : Automated test runs for 4G/LTE core nodes',
     ],
     projects: [
-      '1. Pocket NAS (Ongoing) — C++20 agent + Python FastAPI + AES-GCM-256',
+      '1. Pocket NAS (Ongoing) — C++20 drive agent + FastAPI + AES-GCM WebCrypto',
       '2. High-Performance NIDS — Snort + Rust (pcap) + Python/Scapy + Tkinter',
       '3. NextWatch — TypeScript + React + Vite + Cloud Firestore + TMDB API',
       '4. ViTA — Real-time ASL-to-speech (TensorFlow, MediaPipe, OpenCV)',
@@ -308,7 +347,7 @@
     skills: [
       'Languages  : Python, C++, TypeScript, Java, SQL (MySQL), Rust',
       'Frameworks : Robot Framework, FastAPI, React, Vite, TensorFlow',
-      'AI/Vision  : GenAI Skills, Agentic Workflows, Prompt Eng, OpenCV',
+      'AI/Vision  : GenAI Skills, Prompt Engineering, OpenCV, MediaPipe',
       'Infra/Net  : Docker, Kubernetes (K8s), Linux, CI/CD, NAS, Wireshark',
       'Monitor/Sec: ELK Stack (Elasticsearch, Logstash, Kibana), Snort, AES-GCM',
     ],
@@ -323,10 +362,6 @@
       '★ 2nd Place — Smart India Hackathon 2023 (Internal Level)',
       '★ Top 10 / 500 Teams — Innovative Projects Lead (Raspberry Pi/Python)',
       '★ Vice President, Build Club | Communication Head, IRDC',
-    ],
-    ping: [
-      'PING rnd-portfolio.local (127.0.0.1): 56 data bytes',
-      '64 bytes: status=ONLINE services=[4G-Diameter, Vision-AI, ELK, NAS] ttl=64',
     ],
     contact: [
       'Email    : work.princegupta@gmail.com',
@@ -421,45 +456,45 @@
     vision: [
       {
         num: '01',
-        title: 'GenAI Skills & Prompt Pipelines',
-        desc: 'Develop and evaluate agentic workflows for TextOCR, Barcode Finder, PPOD & Product Recognition.',
+        title: 'GenAI Skills & Prompts',
+        desc: 'Build and evaluate GenAI skills for TextOCR, Barcode Finder, PPOD & Product Recognition.',
       },
       {
         num: '02',
-        title: 'On-Demand NAS Dataset Sync',
-        desc: 'Retrieve large-scale evaluation datasets across multiple target devices from In-House NAS.',
+        title: 'On-Demand NAS Datasets',
+        desc: 'Fetch large test image/video datasets across multiple devices from our in-house NAS.',
       },
       {
         num: '03',
-        title: 'Robot Framework + Python Suites',
-        desc: 'Execute automated E2E & regression tests validating accuracy, latency, and edge cases.',
+        title: 'Robot Framework + Python',
+        desc: 'Run automated end-to-end and regression suites to check outputs and edge cases.',
       },
       {
         num: '04',
-        title: 'ELK Stack & Kibana Telemetry',
-        desc: 'Stream model inference & loading times into Elasticsearch for Kibana trend dashboards.',
+        title: 'ELK Stack & Kibana',
+        desc: 'Log model inference and loading times to Elasticsearch and track trends in Kibana.',
       },
     ],
     telecom: [
       {
         num: '01',
-        title: '4G Diameter Protocol Tooling',
-        desc: 'Build Python scripts for Diameter message simulation, log parsing, and protocol validation.',
+        title: '4G Diameter Scripts',
+        desc: 'Write Python tools to simulate Diameter messages and parse protocol logs and packets.',
       },
       {
         num: '02',
-        title: 'Docker & Kubernetes Testbeds',
-        desc: 'Containerize and orchestrate LTE core network nodes & test microservices on Linux.',
+        title: 'Docker & Kubernetes',
+        desc: 'Containerize 4G/LTE core network testbeds and run them on Linux clusters.',
       },
       {
         num: '03',
-        title: 'Wireshark Packet Inspection',
-        desc: 'Capture and trace live Diameter signaling flows to isolate protocol compliance defects.',
+        title: 'Wireshark Debugging',
+        desc: 'Capture packet traces and inspect Diameter signaling flows to track down bugs.',
       },
       {
         num: '04',
-        title: 'Automated CI/CD Regression',
-        desc: 'Run repeatable automated test pipelines across 4G/LTE core network builds.',
+        title: 'CI/CD Test Runs',
+        desc: 'Automate regression test suites for 4G/LTE core network builds.',
       },
     ],
   };
