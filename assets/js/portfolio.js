@@ -1,5 +1,171 @@
 (() => {
-  // 1. Mobile Nav Toggle
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Scroll Progress Bar & Active Nav Highlight
+  const scrollProgress = document.getElementById('scroll-progress');
+  const sections = document.querySelectorAll('main section[id]');
+  const navAnchors = document.querySelectorAll('#nav-links a');
+
+  function onScroll() {
+    if (scrollProgress) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }
+
+    let current = '';
+    sections.forEach((sec) => {
+      if (window.scrollY >= sec.offsetTop - 130) {
+        current = sec.id;
+      }
+    });
+    navAnchors.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 2. Interactive Particle / Packet-Mesh Background
+  const canvas = document.getElementById('network-bg');
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const mouse = { x: -9999, y: -9999 };
+    const nodeCount = Math.min(54, Math.max(24, Math.floor((width * height) / 26000)));
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: Math.random() * 1.6 + 1.1,
+    }));
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      },
+      { passive: true }
+    );
+
+    let rafId = null;
+    function drawNetwork() {
+      ctx.clearRect(0, 0, width, height);
+      const maxDist = 145;
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        const dxM = mouse.x - a.x;
+        const dyM = mouse.y - a.y;
+        const distM = Math.hypot(dxM, dyM);
+        if (distM < 160 && distM > 1) {
+          a.x += (dxM / distM) * 0.28;
+          a.y += (dyM / distM) * 0.28;
+        }
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = distM < 160 ? 'rgba(56, 189, 248, 0.85)' : 'rgba(148, 163, 184, 0.45)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(drawNetwork);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(drawNetwork);
+      }
+    });
+
+    rafId = requestAnimationFrame(drawNetwork);
+  }
+
+  // 3. Cursor Spotlight Glow on Glass Cards
+  document.querySelectorAll('.glass-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // 4. Typewriter Specialty Role Subtitle
+  const typedEl = document.getElementById('typed-role');
+  if (typedEl) {
+    const phrases = [
+      '4G Telecom Core & Cloud-Native Testbeds',
+      'Enterprise Vision AI & GenAI Workflows',
+      'Robot Framework & ELK Stack Observability',
+      'Encrypted NAS & Network Security Systems',
+    ];
+    if (prefersReducedMotion) {
+      typedEl.textContent = phrases[0];
+    } else {
+      let pIdx = 0;
+      let charIdx = phrases[0].length;
+      let deleting = true;
+
+      function tickType() {
+        const phrase = phrases[pIdx];
+        if (deleting) {
+          charIdx -= 1;
+          typedEl.textContent = phrase.slice(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tickType, 320);
+            return;
+          }
+          setTimeout(tickType, 26);
+        } else {
+          charIdx += 1;
+          typedEl.textContent = phrase.slice(0, charIdx);
+          if (charIdx === phrase.length) {
+            deleting = true;
+            setTimeout(tickType, 2100);
+            return;
+          }
+          setTimeout(tickType, 44);
+        }
+      }
+      setTimeout(tickType, 2200);
+    }
+  }
+
+  // 5. Mobile Nav Toggle
   const menuToggle = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
 
@@ -17,7 +183,7 @@
     });
   }
 
-  // 2. Interactive Terminal
+  // 6. Interactive Terminal
   const terminalOutput = document.getElementById('terminal-output');
   const terminalInput = document.getElementById('terminal-input');
   const chipButtons = document.querySelectorAll('.chip-btn');
@@ -32,6 +198,7 @@
       '  projects    - Pocket NAS, NIDS, NextWatch, ViTA',
       '  skills      - Core languages, cloud & observability tools',
       '  awards      - Publications, hackathons & leadership',
+      '  ping        - Check R&D system status',
       '  contact     - Email, LinkedIn & GitHub',
       '  clear       - Clear terminal screen',
     ],
@@ -88,11 +255,14 @@
       '★ Top 10 / 500 Teams — Innovative Projects Lead (Raspberry Pi/Python)',
       '★ Vice President, Build Club | Communication Head, IRDC',
     ],
+    ping: [
+      'PING rnd-portfolio.local (127.0.0.1): 56 data bytes',
+      '64 bytes: status=ONLINE services=[4G-Diameter, Vision-AI, ELK, NAS] ttl=64',
+    ],
     contact: [
       'Email    : work.princegupta@gmail.com',
       'LinkedIn : linkedin.com/in/prince-gupta-6aa623254',
       'GitHub   : github.com/PrinceDevWorks',
-      'Twitter  : @sky_goly',
     ],
   };
 
@@ -134,7 +304,7 @@
   }
 
   if (terminalOutput && terminalInput) {
-    appendLine('Welcome to Prince Gupta\'s R&D Console. Type "help" or click a command below.', 'term-highlight');
+    appendLine("Welcome to Prince Gupta's R&D Console. Type \"help\" or click a command below.", 'term-highlight');
     runCommand('whoami');
 
     terminalInput.addEventListener('keydown', (e) => {
@@ -172,9 +342,11 @@
     });
   }
 
-  // 3. Experience Pipeline Switcher
+  // 7. Experience Pipeline Switcher with Live Step Animation
   const pipelineTabs = document.querySelectorAll('[data-pipeline]');
   const pipelineContainer = document.getElementById('pipeline-steps');
+  let activePipelineKey = 'vision';
+  let activeStepIdx = 0;
 
   const PIPELINES = {
     vision: [
@@ -223,12 +395,20 @@
     ],
   };
 
+  function highlightStep(idx) {
+    activeStepIdx = idx;
+    const stepEls = pipelineContainer?.querySelectorAll('.pipeline-step') || [];
+    stepEls.forEach((el, i) => el.classList.toggle('active-step', i === idx));
+  }
+
   function renderPipeline(key) {
     if (!pipelineContainer || !PIPELINES[key]) return;
+    activePipelineKey = key;
+    activeStepIdx = 0;
     pipelineContainer.innerHTML = PIPELINES[key]
       .map(
-        (step) => `
-        <div class="pipeline-step">
+        (step, idx) => `
+        <div class="pipeline-step ${idx === 0 ? 'active-step' : ''}" data-step-idx="${idx}">
           <div class="step-num">${step.num}</div>
           <div>
             <div class="step-title">${step.title}</div>
@@ -237,6 +417,12 @@
         </div>`
       )
       .join('');
+
+    pipelineContainer.querySelectorAll('.pipeline-step').forEach((el) => {
+      el.addEventListener('click', () => {
+        highlightStep(Number(el.dataset.stepIdx || 0));
+      });
+    });
   }
 
   if (pipelineTabs.length && pipelineContainer) {
@@ -248,9 +434,18 @@
         renderPipeline(tab.dataset.pipeline);
       });
     });
+
+    if (!prefersReducedMotion) {
+      setInterval(() => {
+        const steps = PIPELINES[activePipelineKey] || [];
+        if (steps.length) {
+          highlightStep((activeStepIdx + 1) % steps.length);
+        }
+      }, 2800);
+    }
   }
 
-  // 4. Project Category Filter
+  // 8. Project Category Filter
   const filterBtns = document.querySelectorAll('[data-filter]');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -268,12 +463,19 @@
     });
   });
 
-  // 5. ViTA Video Modal
+  // 9. ViTA Video Modal
   const videoModal = document.getElementById('video-modal');
-  const openVideoBtn = document.getElementById('open-vita-video');
+  const openVideoBtns = document.querySelectorAll('[data-open-vita]');
   const closeVideoBtn = document.getElementById('close-vita-video');
   const videoContainer = document.getElementById('vita-iframe-container');
   const VITA_EMBED_URL = 'https://www.youtube.com/embed/fBiR7p3Lh0E?autoplay=1&rel=0';
+
+  function openModal() {
+    if (!videoModal || !videoContainer) return;
+    videoContainer.innerHTML = `<iframe src="${VITA_EMBED_URL}" title="ViTA ASL Translation Demo" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    videoModal.classList.add('open');
+    videoModal.setAttribute('aria-hidden', 'false');
+  }
 
   function closeModal() {
     if (!videoModal) return;
@@ -282,23 +484,16 @@
     if (videoContainer) videoContainer.innerHTML = '';
   }
 
-  if (openVideoBtn && videoModal && videoContainer) {
-    openVideoBtn.addEventListener('click', () => {
-      videoContainer.innerHTML = `<iframe src="${VITA_EMBED_URL}" title="ViTA ASL Translation Demo" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-      videoModal.classList.add('open');
-      videoModal.setAttribute('aria-hidden', 'false');
-    });
+  openVideoBtns.forEach((btn) => btn.addEventListener('click', openModal));
+  closeVideoBtn?.addEventListener('click', closeModal);
+  videoModal?.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoModal?.classList.contains('open')) closeModal();
+  });
 
-    closeVideoBtn?.addEventListener('click', closeModal);
-    videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && videoModal.classList.contains('open')) closeModal();
-    });
-  }
-
-  // 6. Copy Email with Feedback
+  // 10. Copy Email with Feedback
   const copyBtn = document.getElementById('copy-email-btn');
   const copyValueEl = document.getElementById('copy-email-value');
   if (copyBtn && copyValueEl) {
@@ -316,7 +511,7 @@
     });
   }
 
-  // 7. Scroll Reveal & Active Nav Highlight
+  // 11. Scroll Reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
     (entries) => {
@@ -327,25 +522,7 @@
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
   reveals.forEach((el) => observer.observe(el));
-
-  const sections = document.querySelectorAll('main section[id]');
-  const navAnchors = document.querySelectorAll('#nav-links a');
-  window.addEventListener(
-    'scroll',
-    () => {
-      let current = '';
-      sections.forEach((sec) => {
-        if (window.scrollY >= sec.offsetTop - 130) {
-          current = sec.id;
-        }
-      });
-      navAnchors.forEach((a) => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-      });
-    },
-    { passive: true }
-  );
 })();

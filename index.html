@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prince Gupta | Software Engineer – R&amp;D</title>
   <meta name="description" content="Portfolio of Prince Gupta — Software Engineer – R&D specializing in Vision AI & GenAI workflows, Robot Framework automation, 4G Diameter protocols, Docker/Kubernetes, and ELK observability." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d1424'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3E%3E_%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/portfolio.css" />
 </head>
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="network-bg" aria-hidden="true"></canvas>
   <div class="ambient-bg" aria-hidden="true"></div>
   <div class="grid-overlay" aria-hidden="true"></div>
 
@@ -28,7 +30,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#credentials">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -54,7 +56,9 @@
             </div>
             <div>
               <h1 class="hero-title"><span class="gradient-text">Prince Gupta</span></h1>
-              <p class="hero-role">4G Telecom Core &bull; Vision AI &amp; GenAI &bull; Systems &amp; Automation</p>
+              <p class="hero-role">
+                <span id="typed-role">4G Telecom Core &amp; Cloud-Native Testbeds</span><span class="typing-cursor" aria-hidden="true"></span>
+              </p>
             </div>
           </div>
 
@@ -108,6 +112,7 @@
             <button class="chip-btn" type="button" data-cmd="projects">projects</button>
             <button class="chip-btn" type="button" data-cmd="skills">skills</button>
             <button class="chip-btn" type="button" data-cmd="awards">awards</button>
+            <button class="chip-btn" type="button" data-cmd="ping">ping</button>
             <button class="chip-btn" type="button" data-cmd="clear">clear</button>
           </div>
 
@@ -117,7 +122,7 @@
               id="terminal-input"
               class="terminal-input"
               type="text"
-              placeholder="Type a command (e.g. vision-ai, projects)..."
+              placeholder="Type a command (e.g. vision-ai, ping)..."
               autocomplete="off"
               spellcheck="false"
               aria-label="Terminal command input"
@@ -176,7 +181,7 @@
           </div>
 
           <aside class="glass-card pipeline-card">
-            <div class="section-eyebrow">Interactive Workflow</div>
+            <div class="section-eyebrow">Live Workflow</div>
             <h3 style="margin: 0 0 0.75rem;">How My R&amp;D Stacks Work</h3>
             <div class="tab-group" role="tablist" aria-label="R&D Pipeline Selector">
               <button class="tab-btn active" type="button" data-pipeline="vision">Vision AI &amp; GenAI</button>
@@ -208,6 +213,20 @@
           <!-- Pocket NAS -->
           <article class="glass-card project-card" data-category="systems fullstack">
             <div>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 420 156" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="420" height="156" fill="#08101e"/>
+                  <rect x="24" y="24" width="160" height="108" rx="12" fill="#0f1b31" stroke="#38bdf8" stroke-opacity="0.4"/>
+                  <text x="40" y="52" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">C++20 AGENT</text>
+                  <circle cx="46" cy="76" r="5" fill="#34d399"/><text x="60" y="80" fill="#cbd5e1" font-family="monospace" font-size="10">DRIVE_01 ONLINE</text>
+                  <circle cx="46" cy="98" r="5" fill="#34d399"/><text x="60" y="102" fill="#cbd5e1" font-family="monospace" font-size="10">SNAPSHOT 5s ATOMIC</text>
+                  <line x1="184" y1="78" x2="236" y2="78" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>
+                  <rect x="236" y="24" width="160" height="108" rx="12" fill="#0f1b31" stroke="#818cf8" stroke-opacity="0.45"/>
+                  <text x="252" y="52" fill="#a5b4fc" font-family="monospace" font-size="11" font-weight="700">FASTAPI + CRYPTO</text>
+                  <text x="252" y="78" fill="#cbd5e1" font-family="monospace" font-size="10">HTTP 206 STREAM</text>
+                  <text x="252" y="100" fill="#34d399" font-family="monospace" font-size="10">AES-GCM-256 LOCK</text>
+                </svg>
+              </div>
               <div class="project-top">
                 <span class="project-badge live">Ongoing &bull; Systems &amp; Crypto</span>
               </div>
@@ -217,7 +236,6 @@
                 monitors drives and emits atomic JSON snapshots every 5s, while a Python FastAPI server handles Bearer auth,
                 path-traversal guards, HTTP byte-range (<code>206</code>) media streaming, and WebCrypto (<code>PBKDF2</code> + <code>AES-GCM-256</code>) encrypted device management.
               </p>
-              <div class="arch-box">C++20 Drive Agent -&gt; Atomic JSON -&gt; FastAPI (206 Stream) -&gt; WebCrypto UI</div>
               <div class="tag-row">
                 <span class="tag">C++20</span>
                 <span class="tag">Python / FastAPI</span>
@@ -234,6 +252,17 @@
           <!-- NIDS -->
           <article class="glass-card project-card" data-category="systems">
             <div>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 420 156" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="420" height="156" fill="#08101e"/>
+                  <path d="M0 105 L45 105 L65 65 L85 120 L108 42 L130 112 L152 84 L185 84 L210 35 L235 122 L262 72 L290 95 L325 48 L352 108 L380 88 L420 88" fill="none" stroke="#38bdf8" stroke-width="2.4" class="pulse-wave"/>
+                  <text x="20" y="30" fill="#94a3b8" font-family="monospace" font-size="10">SNORT IDS + RUST PCAP STREAM</text>
+                  <rect x="20" y="122" width="120" height="20" rx="5" fill="rgba(239,68,68,0.16)" stroke="rgba(239,68,68,0.45)"/>
+                  <text x="30" y="136" fill="#fca5a5" font-family="monospace" font-size="9.5">SID:2000001 SYN SCAN</text>
+                  <rect x="150" y="122" width="125" height="20" rx="5" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.4)"/>
+                  <text x="160" y="136" fill="#6ee7b7" font-family="monospace" font-size="9.5">SCAPY LIVE FILTER</text>
+                </svg>
+              </div>
               <div class="project-top">
                 <span class="project-badge">Network Security</span>
               </div>
@@ -243,7 +272,6 @@
                 high-throughput Rust (<code>pcap</code> / <code>etherparse</code>) packet sniffer, Python/Scapy live capture,
                 and a Tkinter Security Event Viewer categorizing threats (SYN/UDP scans, ICMP sweeps, SSH brute force, SQLi, EternalBlue) with mitigation guidance.
               </p>
-              <div class="arch-box">NIC (Npcap) -&gt; Rust Packet Sniffer + Snort IDS -&gt; Python Event Viewer</div>
               <div class="tag-row">
                 <span class="tag">Python</span>
                 <span class="tag">Scapy</span>
@@ -260,6 +288,24 @@
           <!-- NextWatch -->
           <article class="glass-card project-card" data-category="fullstack">
             <div>
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 420 156" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="nw" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1e1b4b"/>
+                      <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="420" height="156" fill="url(#nw)"/>
+                  <rect x="24" y="22" width="66" height="92" rx="8" fill="#312e81" stroke="#818cf8" stroke-opacity="0.5"/>
+                  <rect x="102" y="22" width="66" height="92" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+                  <rect x="180" y="22" width="66" height="92" rx="8" fill="#312e81" stroke="#ec4899" stroke-opacity="0.45"/>
+                  <circle cx="332" cy="64" r="28" fill="#6366f1"/>
+                  <polygon points="324,52 346,64 324,76" fill="#ffffff"/>
+                  <circle cx="348" cy="44" r="5" fill="#ec4899"/>
+                  <text x="24" y="136" fill="#c7d2fe" font-family="monospace" font-size="10">NEXTWATCH &bull; TMDB + CLOUD FIRESTORE</text>
+                </svg>
+              </div>
               <div class="project-top">
                 <span class="project-badge">Serverless Full-Stack</span>
               </div>
@@ -269,7 +315,6 @@
                 Firebase Google Sign-In, 5-title onboarding taste calibration, debounced TMDB search, real-time 4-way
                 reactions persisted in Cloud Firestore, and automated GitHub Actions deployment to GitHub Pages.
               </p>
-              <div class="arch-box">React + TypeScript -&gt; TMDB API + Firebase Auth -&gt; Cloud Firestore</div>
               <div class="tag-row">
                 <span class="tag">TypeScript</span>
                 <span class="tag">React 19</span>
@@ -286,6 +331,12 @@
           <!-- ViTA -->
           <article class="glass-card project-card" data-category="ai">
             <div>
+              <div class="project-visual">
+                <img src="images/vita-preview.jpg" alt="ViTA Real-Time ASL Translation Demo Preview" />
+                <button type="button" class="visual-play-overlay" data-open-vita aria-label="Play ViTA ASL Demo Video">
+                  <span class="play-pill">&#9654; Watch ASL Demo</span>
+                </button>
+              </div>
               <div class="project-top">
                 <span class="project-badge live">Best Paper Award &bull; Computer Vision</span>
               </div>
@@ -295,7 +346,6 @@
                 custom-trained TensorFlow and MediaPipe landmark models, OpenCV frame processing, a Tkinter interface,
                 and <code>pyttsx3</code> text-to-speech synthesis.
               </p>
-              <div class="arch-box">OpenCV Video -&gt; MediaPipe + TensorFlow -&gt; Text UI &amp; pyttsx3 Speech</div>
               <div class="tag-row">
                 <span class="tag">Python</span>
                 <span class="tag">TensorFlow</span>
@@ -305,7 +355,7 @@
               </div>
             </div>
             <div class="project-footer">
-              <button id="open-vita-video" type="button" class="btn btn-primary btn-sm">&#9654; Watch Demo Video</button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-vita>&#9654; Watch Demo Video</button>
             </div>
           </article>
         </div>
@@ -378,23 +428,33 @@
 
         <!-- Education & Achievements -->
         <div id="credentials" class="edu-awards-grid">
-          <div class="glass-card">
-            <div class="section-eyebrow">Education</div>
-            <h3 style="margin: 0 0 0.35rem;">Presidency University</h3>
-            <p style="margin: 0 0 0.5rem; color: var(--accent); font-size: 0.92rem; font-weight: 600;">
-              B.E. in Cyber Security &bull; Dec 2021 – Jun 2025
-            </p>
-            <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
-              Bengaluru, Karnataka &bull; CGPA: <strong style="color: var(--text);">7.39 / 10</strong>
-            </p>
+          <div class="glass-card edu-card">
+            <div class="edu-campus-banner">
+              <img src="images/presidency-campus.jpg" alt="Presidency University Bengaluru Campus" />
+              <div class="edu-campus-scrim"></div>
+              <div class="edu-logo-pill">
+                <img src="images/presidency-official-logo.svg" alt="Presidency University Emblem" />
+              </div>
+            </div>
+            <div class="edu-body">
+              <div class="section-eyebrow">Education</div>
+              <h3 style="margin: 0 0 0.35rem;">Presidency University</h3>
+              <p style="margin: 0 0 0.5rem; color: var(--accent); font-size: 0.92rem; font-weight: 600;">
+                B.E. in Cyber Security &bull; Dec 2021 – Jun 2025
+              </p>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+                Bengaluru, Karnataka &bull; CGPA: <strong style="color: var(--text);">7.39 / 10</strong>
+              </p>
+            </div>
           </div>
 
           <div class="glass-card">
             <div class="section-eyebrow">Publications &amp; Leadership</div>
+            <h3 style="margin: 0 0 0.75rem;">Milestones &amp; Recognition</h3>
             <ul class="award-list">
-              <li><strong>Best Paper Award (NSRTMSSF 2023):</strong> <em>&ldquo;ViTA &ndash; Visual Translation Assistance Using Computer Vision&rdquo;</em> (UID: 0076).</li>
+              <li><strong>Best Paper Award (NSRTMSSF 2023):</strong> Published <em>&ldquo;ViTA &ndash; Visual Translation Assistance Using Computer Vision&rdquo;</em> (UID: 0076).</li>
               <li><strong>Smart India Hackathon 2023:</strong> 2nd Place (Internal Level) for Smart Parking Solution (SPS); also built Taskify at <strong>NMIT HACKS 2023</strong>.</li>
-              <li><strong>Leadership:</strong> Vice President, Build Club; Innovative Projects Lead (Raspberry Pi &amp; Python &ndash; Top 10 / 500 teams); Communication Head, International Rover Design Challenge (IRDC).</li>
+              <li><strong>Leadership &amp; Engineering Teams:</strong> Vice President, Build Club; Innovative Projects Lead (Raspberry Pi &amp; Python &ndash; Top 10 / 500 teams); Communication Head, International Rover Design Challenge (IRDC).</li>
             </ul>
           </div>
         </div>
@@ -455,7 +515,7 @@
   <footer>
     <div class="container footer-inner">
       <span>&copy; 2026 Prince Gupta &bull; Bengaluru, India</span>
-      <span style="font-family: var(--font-mono); font-size: 0.8rem;">Built with vanilla HTML, CSS &amp; JS</span>
+      <span style="font-family: var(--font-mono); font-size: 0.8rem;">&gt;_ Engineered from scratch</span>
     </div>
   </footer>
 
