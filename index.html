@@ -1,224 +1,475 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<title>Prince Gupta | Software Engineer – R&amp;D</title>
-		<link rel="icon" href="images/DP sky_goly.jpg" />
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Portfolio of Prince Gupta, Software Engineer – R&D specializing in 4G Telecom Core, Cloud-Native Testbeds, Vision AI, GenAI Workflows, and Test Automation." />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince Gupta | Software Engineer – R&amp;D</title>
+  <meta name="description" content="Portfolio of Prince Gupta — Software Engineer – R&D specializing in Vision AI & GenAI workflows, Robot Framework automation, 4G Diameter protocols, Docker/Kubernetes, and ELK observability." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">&gt;_</span>
+        <span>Prince Gupta</span>
+      </a>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="image-cropper">
-							<img src="images/Dp square.jpg" alt="Prince Gupta" />
-						</div>
-						<div class="content">
-							<div class="inner">
-								<h1>Prince Gupta</h1>
-								<p>
-									<b>Software Engineer – R&amp;D</b><br />
-									<span>4G Telecom Core &amp; Cloud-Native Infrastructure &bull; Vision AI, GenAI Workflows &amp; Automation</span>
-								</p>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								<li><a href="#intro">Intro</a></li>
-								<li><a href="#work">Work</a></li>
-								<li><a href="#about">Skills</a></li>
-								<li><a href="#contact">Contact</a></li>
-							</ul>
-						</nav>
-					</header>
+      <nav aria-label="Primary Navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-				<!-- Main -->
-					<div id="main">
+      <a href="#contact" class="nav-cta">Let's Connect</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
 
-						<!-- Intro -->
-							<article id="intro">
-								<h2 class="major">Intro</h2>
-								<span class="image main"><img src="images/Intro banner.png" alt="Intro Banner" /></span>
-								<p><b>Hello, I'm Prince Gupta.</b></p>
-								<p>
-									I am a Software Engineer – R&amp;D based in Bengaluru with 2+ years of experience (including internship)
-									building resilient test infrastructure, telecom core tooling, and AI-driven engineering workflows at
-									Telaverge Communications.
-								</p>
-								<p>
-									My work spans 4G/LTE Diameter protocol testing and Kubernetes/Docker testbeds on Linux to enterprise
-									Vision AI and GenAI engineering&mdash;evaluating agentic workflows and prompts, automating multi-device
-									test suites with Robot Framework and Python, instrumenting ELK Stack observability pipelines, and
-									managing on-demand NAS dataset infrastructure.
-								</p>
-								<ul class="actions">
-									<li><a href="https://www.linkedin.com/in/prince-gupta-6aa623254/" class="button primary" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></li>
-									<li><a href="#work" class="button">Explore Work &amp; Projects</a></li>
-								</ul>
-							</article>
+  <main id="top">
+    <!-- Hero + Interactive Terminal -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Software Engineer – R&amp;D @ Telaverge Communications</span>
+          </div>
 
-						<!-- Work -->
-							<article id="work">
-								<h2 class="major">Work &amp; Projects</h2>
-								<span class="image main"><img src="images/work banner2.png" alt="Work Banner" /></span>
+          <div class="hero-profile">
+            <div class="avatar-ring">
+              <img src="images/Dp square.jpg" alt="Prince Gupta" />
+            </div>
+            <div>
+              <h1 class="hero-title"><span class="gradient-text">Prince Gupta</span></h1>
+              <p class="hero-role">4G Telecom Core &bull; Vision AI &amp; GenAI &bull; Systems &amp; Automation</p>
+            </div>
+          </div>
 
-								<section class="resume-block">
-									<h3>Experience</h3>
-									<h4>Telaverge Communications &mdash; Bengaluru, India (Hybrid)</h4>
-									<p class="resume-meta"><strong>Software Engineer – R&amp;D (Full-time)</strong> &bull; Sep 2025 – Present</p>
-									<ul>
-										<li><strong>GenAI &amp; Vision AI Engineering (Enterprise Client):</strong> Developed and evaluated GenAI skills, agentic workflows, and prompt pipelines for enterprise computer vision models including TextOCR, Barcode Finder, Picture Proof of Delivery (PPOD), and Product Recognition.</li>
-										<li><strong>End-to-End Test Automation:</strong> Built automated end-to-end and regression test suites with Robot Framework and Python to validate model accuracy, edge cases, and multi-device deployment readiness.</li>
-										<li><strong>Performance Telemetry &amp; ELK Observability:</strong> Measured and analyzed model inference time and loading latency; engineered an ELK Stack (Elasticsearch, Logstash, Kibana) pipeline with Kibana dashboards to surface performance bottlenecks.</li>
-										<li><strong>On-Demand NAS Dataset Orchestration:</strong> Integrated an in-house NAS storage workflow to store, manage, and retrieve large-scale test datasets on demand across multiple devices.</li>
-									</ul>
+          <p class="hero-desc">
+            R&amp;D Engineer in Bengaluru with 2+ years of hands-on experience spanning cloud-native 4G/LTE Diameter
+            testbeds and enterprise Vision AI &amp; GenAI engineering&mdash;from building Robot Framework automation and
+            ELK Stack telemetry pipelines to architecting encrypted NAS and packet-inspection systems.
+          </p>
 
-									<p class="resume-meta"><strong>Software Engineer – R&amp;D (Internship)</strong> &bull; Dec 2024 – Aug 2025</p>
-									<ul>
-										<li><strong>4G Diameter Protocol Engineering:</strong> Built Python scripts and utilities for 4G Diameter protocol testing, message simulation, and automated log and packet analysis.</li>
-										<li><strong>Containerized Testbeds &amp; CI/CD:</strong> Containerized and deployed telecom testbeds and microservices on Linux using Docker and Kubernetes (K8s), alongside CI/CD pipelines for 4G/LTE core network nodes.</li>
-										<li><strong>Network Traffic Debugging:</strong> Captured and analyzed network traffic with Wireshark to debug Diameter signaling flows and resolve protocol compliance issues.</li>
-									</ul>
-								</section>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="https://github.com/PrinceDevWorks" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub (@PrinceDevWorks)</a>
+            <a href="https://www.linkedin.com/in/prince-gupta-6aa623254" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+          </div>
 
-								<section class="resume-block">
-									<h3>Featured Projects</h3>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-value">2+ yrs</div>
+              <div class="metric-label">R&amp;D Experience</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">4G + AI</div>
+              <div class="metric-label">Telecom &amp; Vision AI</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Best Paper</div>
+              <div class="metric-label">NSRTMSSF 2023</div>
+            </div>
+          </div>
+        </div>
 
-									<h4>Pocket NAS – Encrypted Portable Storage Server (Ongoing)</h4>
-									<p class="tech-tags">C++20 &bull; Python &bull; FastAPI &bull; WebCrypto (PBKDF2 / AES-GCM-256) &bull; Cloudflare Tunnel</p>
-									<p>
-										Architected a two-process NAS isolating a C++20 drive-monitoring agent (emitting atomic JSON snapshots) from
-										a Python FastAPI server featuring Bearer-token auth, path-traversal guards, HTTP byte-range (206) streaming,
-										and pytest security tests. Paired with a client-side WebCrypto encrypted multi-device controller and optional
-										Cloudflare Quick Tunnel / GitHub Gist endpoint discovery.
-									</p>
+        <!-- Interactive Console -->
+        <div class="terminal-window" aria-label="Interactive Developer Console">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-amber"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">prince@rnd-console:~</div>
+            <div class="terminal-title">bash</div>
+          </div>
 
-									<h4>High-Performance Network Intrusion Detection System (NIDS)</h4>
-									<p class="tech-tags">Python &bull; Scapy &bull; Snort &bull; Rust (pcap / etherparse) &bull; Tkinter</p>
-									<p>
-										Engineered a real-time network monitoring and intrusion detection suite integrating Snort signature alerting,
-										a Rust packet-sniffing engine, Python/Scapy live packet capture, and a Tkinter Security Event Viewer
-										categorizing threats (SYN/UDP scans, ICMP sweeps, SSH brute force, SQLi, EternalBlue) with mitigation guidance.
-									</p>
+          <div id="terminal-output" class="terminal-body" aria-live="polite"></div>
 
-									<h4>NextWatch – Serverless Media Recommendation App</h4>
-									<p class="tech-tags">TypeScript &bull; React &bull; Vite &bull; Tailwind CSS &bull; Cloud Firestore &bull; TMDB API</p>
-									<p>
-										Built a serverless movie and TV discovery web application featuring Firebase Google Sign-In, 5-title taste
-										onboarding, debounced TMDB search, real-time 4-way reaction syncing in Cloud Firestore, and automated
-										GitHub Actions CI/CD deployment to GitHub Pages.
-									</p>
-									<p><a href="https://github.com/PrinceDevWorks/NextWatch" target="_blank" rel="noopener noreferrer" class="button small">View NextWatch on GitHub</a></p>
+          <div class="terminal-chips">
+            <button class="chip-btn" type="button" data-cmd="help">help</button>
+            <button class="chip-btn" type="button" data-cmd="experience">experience</button>
+            <button class="chip-btn" type="button" data-cmd="vision-ai">vision-ai</button>
+            <button class="chip-btn" type="button" data-cmd="telecom">telecom</button>
+            <button class="chip-btn" type="button" data-cmd="projects">projects</button>
+            <button class="chip-btn" type="button" data-cmd="skills">skills</button>
+            <button class="chip-btn" type="button" data-cmd="awards">awards</button>
+            <button class="chip-btn" type="button" data-cmd="clear">clear</button>
+          </div>
 
-									<h4>ViTA – Visual Translation Assistance</h4>
-									<p class="tech-tags">Python &bull; TensorFlow &bull; MediaPipe &bull; OpenCV &bull; Tkinter</p>
-									<p>
-										Led development of a real-time American Sign Language (ASL) to text and speech system using custom-trained
-										TensorFlow and MediaPipe pipelines, OpenCV video capture, and pyttsx3 text-to-speech synthesis.
-									</p>
-									<div class="video-container">
-										<iframe src="https://www.youtube.com/embed/fBiR7p3Lh0E?si=qFNssHY5_Nv_a8-K" title="ViTA Demo Video" allowfullscreen></iframe>
-									</div>
-									<p><a href="https://github.com/princeo741/ViTA" target="_blank" rel="noopener noreferrer" class="button small">View ViTA on GitHub</a></p>
-								</section>
-							</article>
+          <div class="terminal-input-row">
+            <span class="term-prompt">prince@rnd:~$</span>
+            <input
+              id="terminal-input"
+              class="terminal-input"
+              type="text"
+              placeholder="Type a command (e.g. vision-ai, projects)..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Terminal command input"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
 
-						<!-- Skills & Education -->
-							<article id="about">
-								<h2 class="major">Skills &amp; Education</h2>
-								<span class="image main"><img src="images/edu banner.png" alt="Education Banner" /></span>
+    <!-- Work Experience + Interactive Pipeline -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">01 / Experience</div>
+            <h2 class="section-title">Engineering Journey</h2>
+          </div>
+          <p class="section-subtitle">
+            From 4G LTE core protocol engineering and containerized testbeds to enterprise Vision AI &amp; GenAI workflows.
+          </p>
+        </div>
 
-								<section class="resume-block">
-									<h3>Technical Skills</h3>
-									<ul>
-										<li><strong>Languages &amp; Frameworks:</strong> Python, C++, TypeScript, React, FastAPI, Robot Framework, Java, SQL (MySQL)</li>
-										<li><strong>AI, GenAI &amp; Vision AI:</strong> GenAI Skills, Agentic Workflows, Prompt Engineering, TensorFlow, OpenCV, MediaPipe, OCR &amp; Barcode AI Testing</li>
-										<li><strong>Cloud, DevOps &amp; Storage:</strong> Docker, Kubernetes (K8s), Linux, CI/CD Pipelines, Cloud Firestore, Vite, In-House NAS Storage</li>
-										<li><strong>Networking, Security &amp; Observability:</strong> 4G/LTE Diameter Protocol, Wireshark, Snort, ELK Stack (Elasticsearch, Logstash, Kibana), WebCrypto (AES-GCM)</li>
-									</ul>
-								</section>
+        <div class="exp-layout">
+          <div class="timeline">
+            <article class="glass-card">
+              <div class="exp-card-header">
+                <div>
+                  <div class="exp-company">Telaverge Communications &bull; Bengaluru, India (Hybrid)</div>
+                  <h3 class="exp-role">Software Engineer – R&amp;D (Full-time)</h3>
+                </div>
+                <span class="exp-date">Sep 2025 – Present</span>
+              </div>
+              <ul class="exp-bullets">
+                <li><strong>GenAI &amp; Vision AI Engineering (Enterprise Client):</strong> Developed and evaluated GenAI skills, agentic workflows, and prompt pipelines for enterprise computer vision models including <strong>TextOCR</strong>, <strong>Barcode Finder</strong>, <strong>Picture Proof of Delivery (PPOD)</strong>, and <strong>Product Recognition</strong>.</li>
+                <li><strong>End-to-End Test Automation:</strong> Built and maintained automated E2E and regression test suites using <strong>Robot Framework</strong> and <strong>Python</strong> to validate model behavior, edge cases, and multi-device deployment readiness.</li>
+                <li><strong>Performance Telemetry &amp; ELK Observability:</strong> Measured and analyzed model inference time and model loading latency; engineered an <strong>ELK Stack</strong> (Elasticsearch, Logstash, Kibana) pipeline with Kibana dashboards to surface bottlenecks.</li>
+                <li><strong>On-Demand NAS Dataset Orchestration:</strong> Integrated an in-house NAS storage workflow to store, manage, and retrieve large-scale test datasets on demand across multiple target devices.</li>
+                <li><strong>Telecom Core Continuity:</strong> Completed 4G Diameter CI/CD and Kubernetes testbed automation initiatives before transitioning to the Vision AI engagement.</li>
+              </ul>
+            </article>
 
-								<section class="resume-block">
-									<h3>Education</h3>
-									<p>
-										<strong>Presidency University, Bengaluru</strong> &mdash; Dec 2021 – Jun 2025<br />
-										Bachelor of Engineering in Cyber Security &bull; CGPA: 7.39 / 10
-									</p>
-								</section>
+            <article class="glass-card">
+              <div class="exp-card-header">
+                <div>
+                  <div class="exp-company">Telaverge Communications &bull; Bengaluru, India (Hybrid)</div>
+                  <h3 class="exp-role">Software Engineer – R&amp;D (Internship)</h3>
+                </div>
+                <span class="exp-date">Dec 2024 – Aug 2025</span>
+              </div>
+              <ul class="exp-bullets">
+                <li><strong>4G Diameter Protocol Tooling:</strong> Built Python scripts and utilities for 4G Diameter protocol testing, message simulation, and automated log and packet analysis.</li>
+                <li><strong>Containerized Testbeds &amp; CI/CD:</strong> Containerized and deployed telecom testbeds and microservices on Linux using <strong>Docker</strong> and <strong>Kubernetes (K8s)</strong> alongside automated CI/CD pipelines for 4G/LTE core nodes.</li>
+                <li><strong>Network Traffic Debugging:</strong> Captured and inspected network traffic with <strong>Wireshark</strong> to debug Diameter signaling flows and resolve protocol compliance issues.</li>
+              </ul>
+            </article>
+          </div>
 
-								<section class="resume-block">
-									<h3>Publications &amp; Achievements</h3>
-									<ul>
-										<li><strong>Best Paper Award (NSRTMSSF 2023):</strong> Published <em>&ldquo;ViTA &ndash; Visual Translation Assistance Using Computer Vision&rdquo;</em> (UID: 0076).</li>
-										<li><strong>Smart India Hackathon 2023:</strong> 2nd Place (Internal Level) for Smart Parking Solution (SPS).</li>
-										<li><strong>Hackathons &amp; Leadership:</strong> Built Taskify at NMIT HACKS 2023; Vice President, Build Club (Presidency University); Team Lead, Innovative Projects (Raspberry Pi &amp; Python &ndash; Top 10 of 500 teams); Communication Head, International Rover Design Challenge (IRDC).</li>
-									</ul>
-								</section>
-							</article>
+          <aside class="glass-card pipeline-card">
+            <div class="section-eyebrow">Interactive Workflow</div>
+            <h3 style="margin: 0 0 0.75rem;">How My R&amp;D Stacks Work</h3>
+            <div class="tab-group" role="tablist" aria-label="R&D Pipeline Selector">
+              <button class="tab-btn active" type="button" data-pipeline="vision">Vision AI &amp; GenAI</button>
+              <button class="tab-btn" type="button" data-pipeline="telecom">4G Diameter &amp; K8s</button>
+            </div>
+            <div id="pipeline-steps" class="pipeline-steps"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-						<!-- Contact -->
-							<article id="contact">
-								<h2 class="major">Contact</h2>
-								<p>Bengaluru, Karnataka, India &bull; Open to connecting on R&amp;D, automation, networking, and Vision AI / GenAI engineering.</p>
-								<ul class="actions stacked">
-									<li>
-										<a href="mailto:work.princegupta@gmail.com" class="button primary icon solid fa-envelope" onclick="openGmail(event)">
-											Write to Me (work.princegupta@gmail.com)
-										</a>
-									</li>
-									<li>
-										<a href="https://www.linkedin.com/in/prince-gupta-6aa623254" class="button icon brands fa-linkedin" target="_blank" rel="noopener noreferrer">
-											LinkedIn
-										</a>
-									</li>
-									<li>
-										<a href="https://github.com/princeo741" class="button icon brands fa-github" target="_blank" rel="noopener noreferrer">
-											GitHub (@princeo741)
-										</a>
-									</li>
-									<li>
-										<a href="https://twitter.com/sky_goly" class="button icon brands fa-twitter" target="_blank" rel="noopener noreferrer">
-											Twitter (@sky_goly)
-										</a>
-									</li>
-								</ul>
-							</article>
+    <!-- Projects Showcase -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">02 / Projects</div>
+            <h2 class="section-title">Selected Engineering Builds</h2>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Filter projects by domain">
+            <button class="tab-btn active" type="button" data-filter="all">All</button>
+            <button class="tab-btn" type="button" data-filter="systems">Systems &amp; Security</button>
+            <button class="tab-btn" type="button" data-filter="ai">AI &amp; Vision</button>
+            <button class="tab-btn" type="button" data-filter="fullstack">Full-Stack</button>
+          </div>
+        </div>
 
-					</div>
+        <div class="projects-grid">
+          <!-- Pocket NAS -->
+          <article class="glass-card project-card" data-category="systems fullstack">
+            <div>
+              <div class="project-top">
+                <span class="project-badge live">Ongoing &bull; Systems &amp; Crypto</span>
+              </div>
+              <h3 class="project-title">Pocket NAS &ndash; Encrypted Portable Storage Server</h3>
+              <p class="project-desc">
+                Two-process portable NAS architecture isolating hardware access from the web tier. A C++20 hardware agent
+                monitors drives and emits atomic JSON snapshots every 5s, while a Python FastAPI server handles Bearer auth,
+                path-traversal guards, HTTP byte-range (<code>206</code>) media streaming, and WebCrypto (<code>PBKDF2</code> + <code>AES-GCM-256</code>) encrypted device management.
+              </p>
+              <div class="arch-box">C++20 Drive Agent -&gt; Atomic JSON -&gt; FastAPI (206 Stream) -&gt; WebCrypto UI</div>
+              <div class="tag-row">
+                <span class="tag">C++20</span>
+                <span class="tag">Python / FastAPI</span>
+                <span class="tag">WebCrypto AES-GCM</span>
+                <span class="tag">Cloudflare Tunnel</span>
+                <span class="tag">pytest</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="term-muted" style="font-size: 0.82rem; font-family: var(--font-mono);">Private repository &bull; Active build</span>
+            </div>
+          </article>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; Prince Gupta. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-					</footer>
+          <!-- NIDS -->
+          <article class="glass-card project-card" data-category="systems">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Network Security</span>
+              </div>
+              <h3 class="project-title">High-Performance Network Intrusion Detection System</h3>
+              <p class="project-desc">
+                Real-time network traffic monitoring and intrusion detection suite combining Snort IDS signature rules, a
+                high-throughput Rust (<code>pcap</code> / <code>etherparse</code>) packet sniffer, Python/Scapy live capture,
+                and a Tkinter Security Event Viewer categorizing threats (SYN/UDP scans, ICMP sweeps, SSH brute force, SQLi, EternalBlue) with mitigation guidance.
+              </p>
+              <div class="arch-box">NIC (Npcap) -&gt; Rust Packet Sniffer + Snort IDS -&gt; Python Event Viewer</div>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Scapy</span>
+                <span class="tag">Snort</span>
+                <span class="tag">Rust (pcap)</span>
+                <span class="tag">Tkinter</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="term-muted" style="font-size: 0.82rem; font-family: var(--font-mono);">Capstone Cyber Security Engine</span>
+            </div>
+          </article>
 
-			</div>
+          <!-- NextWatch -->
+          <article class="glass-card project-card" data-category="fullstack">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Serverless Full-Stack</span>
+              </div>
+              <h3 class="project-title">NextWatch &ndash; Serverless Media Recommendation App</h3>
+              <p class="project-desc">
+                Serverless movie and TV discovery platform built with React 19, TypeScript, Vite, and Tailwind CSS. Features
+                Firebase Google Sign-In, 5-title onboarding taste calibration, debounced TMDB search, real-time 4-way
+                reactions persisted in Cloud Firestore, and automated GitHub Actions deployment to GitHub Pages.
+              </p>
+              <div class="arch-box">React + TypeScript -&gt; TMDB API + Firebase Auth -&gt; Cloud Firestore</div>
+              <div class="tag-row">
+                <span class="tag">TypeScript</span>
+                <span class="tag">React 19</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Cloud Firestore</span>
+                <span class="tag">GitHub Actions</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/PrinceDevWorks/NextWatch" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">View Repository &rarr;</a>
+            </div>
+          </article>
 
-		<!-- BG -->
-			<div id="bg"></div>
+          <!-- ViTA -->
+          <article class="glass-card project-card" data-category="ai">
+            <div>
+              <div class="project-top">
+                <span class="project-badge live">Best Paper Award &bull; Computer Vision</span>
+              </div>
+              <h3 class="project-title">ViTA &ndash; Visual Translation Assistance</h3>
+              <p class="project-desc">
+                Real-time American Sign Language (ASL) to text and speech translation system. Led ML pipeline design using
+                custom-trained TensorFlow and MediaPipe landmark models, OpenCV frame processing, a Tkinter interface,
+                and <code>pyttsx3</code> text-to-speech synthesis.
+              </p>
+              <div class="arch-box">OpenCV Video -&gt; MediaPipe + TensorFlow -&gt; Text UI &amp; pyttsx3 Speech</div>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">MediaPipe</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">pyttsx3</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button id="open-vita-video" type="button" class="btn btn-primary btn-sm">&#9654; Watch Demo Video</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script>
-				function openGmail(event) {
-					event.preventDefault();
-					window.open('https://mail.google.com/mail/?view=cm&fs=1&to=work.princegupta@gmail.com', '_blank', 'noopener');
-				}
-			</script>
+    <!-- Technical Skills Bento -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">03 / Capabilities</div>
+            <h2 class="section-title">Technical Arsenal</h2>
+          </div>
+          <p class="section-subtitle">Tools and technologies used across production R&amp;D environments and engineering projects.</p>
+        </div>
 
-	</body>
+        <div class="bento-grid">
+          <div class="glass-card">
+            <h3 class="bento-title">&#9000; Languages &amp; Frameworks</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C++20</span>
+              <span class="skill-pill">TypeScript</span>
+              <span class="skill-pill">Robot Framework</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">SQL (MySQL)</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="bento-title">&#129302; AI, GenAI &amp; Vision AI</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">GenAI Skills</span>
+              <span class="skill-pill">Agentic Workflows</span>
+              <span class="skill-pill">Prompt Engineering</span>
+              <span class="skill-pill">TextOCR / Barcode / PPOD</span>
+              <span class="skill-pill">TensorFlow</span>
+              <span class="skill-pill">OpenCV</span>
+              <span class="skill-pill">MediaPipe</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="bento-title">&#9729;&#65039; Cloud, DevOps &amp; Storage</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Kubernetes (K8s)</span>
+              <span class="skill-pill">Linux</span>
+              <span class="skill-pill">CI/CD Pipelines</span>
+              <span class="skill-pill">In-House NAS Storage</span>
+              <span class="skill-pill">Cloud Firestore</span>
+              <span class="skill-pill">Vite</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="bento-title">&#128225; Networking, Security &amp; Observability</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">4G / LTE Diameter</span>
+              <span class="skill-pill">Wireshark</span>
+              <span class="skill-pill">Snort IDS</span>
+              <span class="skill-pill">ELK Stack (Elasticsearch, Logstash, Kibana)</span>
+              <span class="skill-pill">WebCrypto (AES-GCM)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Achievements -->
+        <div id="credentials" class="edu-awards-grid">
+          <div class="glass-card">
+            <div class="section-eyebrow">Education</div>
+            <h3 style="margin: 0 0 0.35rem;">Presidency University</h3>
+            <p style="margin: 0 0 0.5rem; color: var(--accent); font-size: 0.92rem; font-weight: 600;">
+              B.E. in Cyber Security &bull; Dec 2021 – Jun 2025
+            </p>
+            <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+              Bengaluru, Karnataka &bull; CGPA: <strong style="color: var(--text);">7.39 / 10</strong>
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <div class="section-eyebrow">Publications &amp; Leadership</div>
+            <ul class="award-list">
+              <li><strong>Best Paper Award (NSRTMSSF 2023):</strong> <em>&ldquo;ViTA &ndash; Visual Translation Assistance Using Computer Vision&rdquo;</em> (UID: 0076).</li>
+              <li><strong>Smart India Hackathon 2023:</strong> 2nd Place (Internal Level) for Smart Parking Solution (SPS); also built Taskify at <strong>NMIT HACKS 2023</strong>.</li>
+              <li><strong>Leadership:</strong> Vice President, Build Club; Innovative Projects Lead (Raspberry Pi &amp; Python &ndash; Top 10 / 500 teams); Communication Head, International Rover Design Challenge (IRDC).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="glass-card contact-card">
+          <div>
+            <div class="section-eyebrow">04 / Contact</div>
+            <h2 class="section-title" style="margin-bottom: 0.6rem;">Let's Build Something Meaningful</h2>
+            <p class="section-subtitle">
+              Based in Bengaluru, Karnataka. Always open to discussing R&amp;D engineering, Vision AI / GenAI tooling,
+              test automation architecture, and systems projects.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <button id="copy-email-btn" type="button" class="contact-tile">
+              <span class="tile-icon">&#9993;</span>
+              <div>
+                <div class="tile-label">Click to Copy Email</div>
+                <div id="copy-email-value" class="tile-value">work.princegupta@gmail.com</div>
+              </div>
+            </button>
+
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=work.princegupta@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <span class="tile-icon">&#9998;</span>
+              <div>
+                <div class="tile-label">Compose Message</div>
+                <div class="tile-value">Open in Gmail</div>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/prince-gupta-6aa623254" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <span class="tile-icon">in</span>
+              <div>
+                <div class="tile-label">LinkedIn</div>
+                <div class="tile-value">prince-gupta-6aa623254</div>
+              </div>
+            </a>
+
+            <a href="https://github.com/PrinceDevWorks" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <span class="tile-icon">&lt;/&gt;</span>
+              <div>
+                <div class="tile-label">GitHub</div>
+                <div class="tile-value">@PrinceDevWorks</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Prince Gupta &bull; Bengaluru, India</span>
+      <span style="font-family: var(--font-mono); font-size: 0.8rem;">Built with vanilla HTML, CSS &amp; JS</span>
+    </div>
+  </footer>
+
+  <!-- ViTA Video Modal -->
+  <div id="video-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="video-modal-title">ViTA &ndash; Real-Time ASL Translation Demo</strong>
+        <button id="close-vita-video" class="modal-close" type="button" aria-label="Close Video">Close &times;</button>
+      </div>
+      <div id="vita-iframe-container" class="video-frame-wrap"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
 </html>
