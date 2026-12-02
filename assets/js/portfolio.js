@@ -43,8 +43,12 @@
     }));
 
     window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (Math.abs(nextW - width) > 20 || Math.abs(nextH - height) > 120) {
+        width = canvas.width = nextW;
+        height = canvas.height = nextH;
+      }
     });
 
     window.addEventListener(
@@ -197,6 +201,7 @@
       '  telecom     - 4G Diameter & K8s/Docker stack',
       '  projects    - Pocket NAS, NIDS, NextWatch, ViTA',
       '  skills      - Core languages, cloud & observability tools',
+      '  education   - University & academic background',
       '  awards      - Publications, hackathons & leadership',
       '  ping        - Check R&D system status',
       '  contact     - Email, LinkedIn & GitHub',
@@ -254,6 +259,11 @@
       '★ 2nd Place — Smart India Hackathon 2023 (Internal Level)',
       '★ Top 10 / 500 Teams — Innovative Projects Lead (Raspberry Pi/Python)',
       '★ Vice President, Build Club | Communication Head, IRDC',
+    ],
+    education: [
+      'Presidency University, Bengaluru (Dec 2021 – Jun 2025)',
+      'Degree : B.E. in Cyber Security',
+      'CGPA   : 7.39 / 10',
     ],
     ping: [
       'PING rnd-portfolio.local (127.0.0.1): 56 data bytes',
